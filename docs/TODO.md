@@ -32,6 +32,12 @@ Before the merge:
       app's "not yet tested" list). Pause lengths are left out on purpose.
 - [ ] New screenshot, `includes/images/Workshop_Mod_Manager.png`. Needs Windows.
 
+After the merge:
+
+- [ ] Upload `sitemap.xml` by hand, the deployment does not touch it. All pages
+      are in it; only `lastmod` still says 2026-08-20. New date 2026-12-25 for
+      everything but `generate-commands.php`, whose own content is unchanged.
+
 To clarify - the browser script, same pattern as the bug fixed in the app with
 beta.13. Vijabei remembers it setting 30 by itself; the code, live and here, does
 not. Check on Steam with "Per page: 10" before changing anything:
