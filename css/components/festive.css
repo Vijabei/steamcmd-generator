@@ -2,10 +2,22 @@
    Festive banner
    Gift and Santa hat for the announcement banner. Only loaded while the
    Christmas teaser is shown, see 'teaser' in includes/content/release.php.
+
+   The colours are fixed on purpose: white on dark red reads the same in the
+   light, dark and Steam theme.
    ========================================================================== */
 
 .warning.festive {
     position: relative;
+    background-color: #8f1620;
+    border-left: 0;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    color: #fff;
+}
+
+.warning.festive a {
+    color: #ffe08a;
 }
 
 .festive .warning-header {
