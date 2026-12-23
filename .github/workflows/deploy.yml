@@ -24,6 +24,9 @@ jobs:
     steps:
       - name: Get the source
         uses: actions/checkout@v4
+        with:
+          # The sitemap takes its dates from the history
+          fetch-depth: 0
 
       # The target directory is a repository variable rather than a value in
       # this file: the repository is public, and the path should not be part
@@ -47,6 +50,11 @@ jobs:
           echo "dir=$dir" >> $GITHUB_OUTPUT
           echo "Target directory: $dir"
           echo "Protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}"
+
+      - name: Build the sitemap
+        run: |
+          .github/scripts/build-sitemap.sh "${{ vars.SITE_URL || 'https://softknight.de' }}" > sitemap.xml
+          cat sitemap.xml
 
       - name: Deploy over FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -102,7 +110,6 @@ jobs:
             # the copies that live on the server.
             **/config.php
             robots.txt
-            sitemap.xml
             google*.html
 
             # The app zip comes from the SteamWorkshopManager releases
