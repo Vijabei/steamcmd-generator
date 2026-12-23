@@ -22,7 +22,7 @@ return [
     // ---------------------------------------------------------------
 
     /** Version of this website, shown in the footer. */
-    'site_version' => '2.6',
+    'site_version' => '2.7',
 
     /**
      * Version of the Windows app, as "major.minor".
@@ -32,7 +32,7 @@ return [
      * whenever GitHub cannot be reached, this is what visitors see. Keep it
      * updated anyway.
      */
-    'app_version' => '1.3',
+    'app_version' => '1.4',
 
     // ---------------------------------------------------------------
     // Links
@@ -88,11 +88,12 @@ return [
         'title' => '&#127881; Version {site_version} - Workshop Manager {app_version} is out',
         'intro' => 'Hey gaming fans! What\'s new:',
         'items' => [
-            '<b>Workshop Manager {app_version} is out</b>, with two new options for people who keep mods rather than just play them. Both are off by default, because both are wrong when you are simply feeding a game.',
-            '<b>Name folders after the mod</b>, not after its Workshop number. Much easier to find your way around a collection of kept mods - just leave it on the number when you install for a game, because that is what games expect.',
-            '<b>Keep the publication date on the files.</b> Downloading normally stamps everything with today. This puts back the date the version was actually published on the Workshop, and both dates are now noted for every mod as well.',
-            '<b>Already running an older version?</b> Just start the app - it offers the update by itself and installs it with one click. Nothing to download by hand.',
-            '<b>Want the new stuff early from now on?</b> There is a beta channel in the settings. Switch it on once and future test builds arrive the same way.',
+            '<b>Archiving is now a mode of its own.</b> Switch at the top of the window between <i>Install for games</i> and <i>Archive</i>. Each has its own folder and its own list, and the window turns blue while you archive - so your collection and your game never get mixed up.',
+            '<b>An archive keeps more than the files:</b> readable folder names, the Workshop dates, the preview image, a link to the Workshop page and all the details in an info file. Collections get a folder with their own description and pictures. The gallery images can be saved too, if you switch that on.',
+            '<b>Required mods are checked automatically</b> when you add mods and before they are installed. If something is missing, the app shows which mod needs what, and adds it with one click.',
+            '<b>You choose which linked collections come along</b>, instead of always getting all of them.',
+            '<b>Fixed:</b> with the cleanup of raw downloads switched on, updating or reinstalling a mod could fail. That works again, also on installations already affected.',
+            '<b>Already running an older version?</b> Just start the app - it offers the update by itself and installs it with one click. If you used the archiving options of 1.3, it starts in archive mode with your folder and your settings.',
             'Found a problem or have an idea? Open an issue on GitHub - for the app under <a href="https://github.com/Vijabei/SteamWorkshopManager/issues" target="_blank" rel="noopener">SteamWorkshopManager</a>, for this site and the browser script under <a href="https://github.com/Vijabei/steamcmd-generator/issues" target="_blank" rel="noopener">steamcmd-generator</a>. You will get a notification when it is answered.',
         ],
     ],
@@ -106,12 +107,13 @@ return [
         'lead'  => 'A complete mod manager - browse the Steam Workshop, pick a collection and install everything with one click. No command files needed, and it keeps itself up to date.',
         'items' => [
             'Built-in Steam Workshop browser - import collections and your subscribed items directly',
-            'Resolves collections locally via the official Steam Web API (nested collections included)',
+            'Resolves collections locally via the official Steam Web API - and lets you choose which linked collections to include',
             'One-click SteamCMD setup and reliable batched downloads with retries',
             'Shows mod titles, sizes and update status - and skips what is already installed',
-            'Shows each mod\'s preview, description and required mods or DLC',
+            'Shows each mod\'s preview and description',
+            'Checks required mods and DLC automatically and adds missing mods with one click',
             'Keeps a local library, so mod details survive being removed from the Workshop',
-            'Optional archiving mode: folders named after the mod, files dated by the Workshop',
+            'Separate archive mode for mods you want to keep: readable folder names, Workshop dates, images and all details',
             'Updates itself: new versions are offered and installed with one click',
             'Free and open source (Apache 2.0)',
         ],
@@ -121,6 +123,6 @@ return [
     // Footer
     // ---------------------------------------------------------------
 
-    'changelog' => 'Latest: Workshop Manager {app_version} - optional archiving mode with folders named after the mod and files dated by the Workshop, plus previews, descriptions and requirements for every mod.',
+    'changelog' => 'Latest: Workshop Manager {app_version} - a separate archive mode for mods you want to keep, required mods checked automatically, and a choice of linked collections.',
 
 ];

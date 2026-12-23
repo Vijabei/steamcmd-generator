@@ -27,7 +27,15 @@ include '../includes/header.php';
             </div>
             <div class="feature">
                 <h3>Every Mod's Details</h3>
-                <p>Preview image, tags and the full description for each mod, plus the required mods and DLC it depends on</p>
+                <p>Preview image, tags and the full description for each mod, right next to your list</p>
+            </div>
+            <div class="feature">
+                <h3>Nothing Missing</h3>
+                <p>Checks which other mods and DLC your mods require, and adds missing mods with one click</p>
+            </div>
+            <div class="feature">
+                <h3>An Archive Mode</h3>
+                <p>Keeps mods outside of your games, in a folder of their own - with readable names, Workshop dates, images and all details</p>
             </div>
             <div class="feature">
                 <h3>A Library That Lasts</h3>

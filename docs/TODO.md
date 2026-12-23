@@ -16,24 +16,20 @@ download is still 1.3. So: have the texts ready, publish the app release, then
 merge right away.
 
 The teaser for 1.4 (`teaser` in `release.php`) stands in for the banner and gives
-way to it by itself once 1.4 is the latest release. Remove its block with the 1.4 texts.
+way to it by itself once 1.4 is the latest release. Keep it until then; remove
+its block, `css/components/festive.css` and the two images afterwards.
 
-Texts to change:
+**The texts are drafted, on the session branch only (2026-12-23). Do not merge
+before 1.4.0 is released.** Written against the app's `beta` branch at beta.15.
 
-- [ ] `includes/content/release.php`: `app_version` 1.4, `site_version`,
-      banner, announcement card, footer line. The banner still presents the
-      1.3 options as new.
-- [ ] Archiving is now a mode of its own with its own folder and list, not an
-      option: `release.php` and the features on `pages/download-tools.php`.
-- [ ] Linked collections: the app lets you choose which to include. "Nested
-      collections included" is outdated for the app in `release.php`,
-      `guide-cards/040-mod-manager.php` and `faq/015-workshop-manager.txt`.
-      It stays right for the web generator.
-- [ ] Requirements are checked automatically and missing mods can be added
-      with one click. The guide still calls the check an optional step.
-- [ ] Steam answers only about 20 mod pages in a row, so large collections take
-      time to check. Belongs in the guide or the FAQ.
-- [ ] `llms.txt`, by hand.
+Before the merge:
+
+- [ ] Compare the texts with the final 1.4.0; tests of the app are still
+      running. They rely on: the mode switch and what an archive holds, the
+      automatic check with adding by one click, the choice above 20 mods, the
+      choice of linked collections, the repaired cleanup, and the start in
+      archive mode for people who used the 1.3 options (the last one is on the
+      app's "not yet tested" list). Pause lengths are left out on purpose.
 - [ ] New screenshot, `includes/images/Workshop_Mod_Manager.png`. Needs Windows.
 
 To clarify - the browser script, same pattern as the bug fixed in the app with
