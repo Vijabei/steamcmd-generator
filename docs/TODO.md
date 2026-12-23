@@ -76,9 +76,6 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 
 ## Smaller things
 
-- **After the next deploy: `https://softknight.de/docs/TODO.md` must answer
-  403.** `docs/` is excluded and locked by its `.htaccess` since 2026-12-23. The
-  old copy stays on the server, unreachable; delete it by hand if you like.
 - **The download page is too wide on a phone.** At 375 pixels the Tampermonkey
   card makes the page 621 wide, so it scrolls sideways. Seen 2026-12-23.
 - **The README is behind.** It describes deployment from a `staging` branch and
@@ -97,6 +94,13 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 ---
 
 # Verified
+
+## The 1.4 teaser and docs/ (2026-12-23)
+
+Live since 2026-12-23: all five pages show the teaser, the stylesheet and both
+images load. That it gives way to the banner once 1.4 is out was checked
+locally with a faked version. `docs/TODO.md` answers 403 on the live site; the
+old copy still lies on the server, unreachable, and can be deleted by hand.
 
 ## Deployment (2026-08-20)
 
