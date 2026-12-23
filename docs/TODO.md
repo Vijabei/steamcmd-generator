@@ -2,7 +2,7 @@
 
 Last reviewed 2026-12-23, when the work for Workshop Manager 1.4 started.
 
-## Workshop Manager 1.4 (planned for the end of December 2026)
+## Workshop Manager 1.4 (release on 2026-12-25)
 
 The app's state is on the `beta` branch of SteamWorkshopManager:
 `docs/release-notes/v1.3.1-beta.*.md` for what changed since 1.3,
@@ -14,6 +14,9 @@ hour - with the 1.3 texts under it (reproduced locally). Merging first is
 wrong too: a push to `main` goes live at once and would describe 1.4 while the
 download is still 1.3. So: have the texts ready, publish the app release, then
 merge right away.
+
+The teaser for 1.4 (`teaser` in `release.php`) disappears by itself once 1.4 is
+the latest release. Remove its block with the 1.4 texts.
 
 Texts to change:
 
@@ -33,7 +36,9 @@ Texts to change:
 - [ ] `llms.txt`, by hand.
 - [ ] New screenshot, `includes/images/Workshop_Mod_Manager.png`. Needs Windows.
 
-Bug in the browser script, same as the one fixed in the app with beta.13:
+To clarify - the browser script, same pattern as the bug fixed in the app with
+beta.13. Vijabei remembers it setting 30 by itself; the code, live and here, does
+not. Check on Steam with "Per page: 10" before changing anything:
 
 - [ ] `downloads/collection-downloader.user.js` counts pages for 30 entries but
       fetches them with the size chosen on Steam. Against a copy of a 183-item
@@ -71,9 +76,11 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 
 ## Smaller things
 
-- **`docs/` is published with the site.** `https://softknight.de/docs/TODO.md`
-  answers 200, because the exclude list in `deploy.yml` does not name it.
-  Nothing secret, the repository is public, but probably not intended.
+- **After the next deploy: `https://softknight.de/docs/TODO.md` must answer
+  403.** `docs/` is excluded and locked by its `.htaccess` since 2026-12-23. The
+  old copy stays on the server, unreachable; delete it by hand if you like.
+- **The download page is too wide on a phone.** At 375 pixels the Tampermonkey
+  card makes the page 621 wide, so it scrolls sideways. Seen 2026-12-23.
 - **The README is behind.** It describes deployment from a `staging` branch and
   a `feedback/` directory; the site deploys from `main` and feedback runs
   through GitHub issues.

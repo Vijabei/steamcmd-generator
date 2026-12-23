@@ -84,6 +84,12 @@ jobs:
             # diagnosing; it stays in the repository for fresh installs.
             setup-check.php
 
+            # Working notes, not website content. The .htaccess is published
+            # so that a copy uploaded earlier is no longer served: the action
+            # leaves excluded files on the server alone.
+            **/docs/*
+            !**/docs/.htaccess
+
             # Written on the server, must never be uploaded or removed
             **/logs/*
             !**/logs/.htaccess

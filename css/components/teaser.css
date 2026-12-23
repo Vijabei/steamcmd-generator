@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Release teaser
+   Announces an upcoming app release. Only loaded while the teaser is shown,
+   see 'teaser' in includes/content/release.php.
+
+   The colours are fixed on purpose: white on dark red reads the same in the
+   light, dark and Steam theme.
+   ========================================================================== */
+
+.teaser {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: #8f1620;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    color: #fff;
+}
+
+.teaser h2 {
+    margin: 0 0 var(--spacing-xs);
+    color: #fff;
+    font-size: var(--font-size-xl);
+}
+
+.teaser p {
+    margin: 0;
+    color: #fff;
+}
+
+.teaser a {
+    color: #ffe08a;
+}
+
+.teaser-gift {
+    flex: none;
+    width: 88px;
+    height: 88px;
+}
+
+/* The hat sits on the top left corner of the card */
+.teaser-hat {
+    position: absolute;
+    top: -30px;
+    left: -14px;
+    width: 66px;
+    height: 55px;
+    transform: rotate(-16deg);
+}
+
+@media (max-width: 600px) {
+    .teaser {
+        padding: var(--spacing-md);
+    }
+
+    .teaser h2 {
+        font-size: var(--font-size-lg);
+    }
+
+    .teaser-gift {
+        width: 60px;
+        height: 60px;
+    }
+
+    .teaser-hat {
+        top: -24px;
+        left: -10px;
+        width: 50px;
+        height: 42px;
+    }
+}

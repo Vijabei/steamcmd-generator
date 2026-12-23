@@ -21,6 +21,10 @@ require_once 'config.php';
 // Release content (versions, banner, links) - one file drives them all
 require_once __DIR__ . '/content/loader.php';
 
+// The teaser is only for a release that is not out yet
+$showTeaser = isset($release['teaser'])
+    && release_compare_versions($release['app_version'], $release['teaser']['version']) < 0;
+
 // Canonical URL (base comes from the deployment config)
 $canonicalUrl = BASE_URL . strtok($_SERVER['REQUEST_URI'], '?');
 
@@ -53,12 +57,25 @@ $pageDescription = defined('PAGE_DESCRIPTION') ? PAGE_DESCRIPTION : SITE_DESCRIP
     <link rel="stylesheet" href="<?php echo $cssPath; ?>/components.css">
     <link rel="stylesheet" href="<?php echo $cssPath; ?>/themes/dark.css">
     <link rel="stylesheet" href="<?php echo $cssPath; ?>/themes/steam.css">
+<?php if ($showTeaser): ?>
+    <link rel="stylesheet" href="<?php echo $cssPath; ?>/components/teaser.css">
+<?php endif; ?>
     <link rel="icon" href="<?php echo $faviconPath; ?>" type="image/png">
     <script src="<?php echo $jsPath; ?>/theme.js"></script>
 </head>
 <body>
     <?php include 'navigation.php'; ?>
     <main class="container">
+<?php if ($showTeaser): ?>
+    <section class="teaser" aria-label="Upcoming release">
+        <img class="teaser-hat" src="<?php echo $isSubDirectory ? '..' : '.'; ?>/includes/images/santa-hat.svg" width="66" height="55" alt="">
+        <img class="teaser-gift" src="<?php echo $isSubDirectory ? '..' : '.'; ?>/includes/images/christmas-gift.svg" width="88" height="88" alt="">
+        <div>
+            <h2><?php echo $release['teaser']['title']; ?></h2>
+            <p><?php echo $release['teaser']['text']; ?></p>
+        </div>
+    </section>
+<?php endif; ?>
     <div class="warning">
       <div class="warning-header">
         <strong><?php echo $release['banner']['title']; ?></strong>

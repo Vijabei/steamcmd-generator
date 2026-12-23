@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80">
+  <!-- cap, its tip folded over to the right -->
+  <path d="M14 58C18 28 34 6 56 7c18 1 29 14 31 34-8-9-15-12-21-11 5 8 7 18 7 28z" fill="#d8232f"/>
+  <path d="M66 30c-7-5-14-6-21-4 10 1 17 5 22 14 3 6 5 12 6 18 1-10-2-20-7-28z" fill="#a5141f"/>
+  <!-- bobble -->
+  <circle cx="86" cy="46" r="9" fill="#fff" stroke="#cfd8e0" stroke-width="1.5"/>
+  <!-- fur brim -->
+  <rect x="5" y="54" width="76" height="19" rx="9.5" fill="#fff" stroke="#cfd8e0" stroke-width="1.5"/>
+</svg>

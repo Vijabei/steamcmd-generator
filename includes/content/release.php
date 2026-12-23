@@ -59,6 +59,21 @@ return [
     ],
 
     // ---------------------------------------------------------------
+    // Teaser for an upcoming app release, shown at the top of every page
+    // ---------------------------------------------------------------
+
+    /**
+     * Disappears by itself once the released version reaches 'version'.
+     * Remove the block to hide it earlier. Do not use {app_version} here:
+     * that is the current version, not the coming one.
+     */
+    'teaser' => [
+        'version' => '1.4',
+        'title'   => 'Workshop Manager 1.4 arrives on December 25',
+        'text'    => 'A little something under the tree: a separate archive mode for the mods you want to keep, required mods checked automatically, and you choose which linked collections come along. Already using the app? It will offer you the update by itself.',
+    ],
+
+    // ---------------------------------------------------------------
     // Announcement banner, shown at the top of every page
     // ---------------------------------------------------------------
 
