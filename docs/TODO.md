@@ -1,6 +1,45 @@
 # Open work
 
-Last reviewed 2026-08-20, after the 1.3 announcement went live.
+Last reviewed 2026-12-23, when the work for Workshop Manager 1.4 started.
+
+## Workshop Manager 1.4 (planned for the end of December 2026)
+
+The app's state is on the `beta` branch of SteamWorkshopManager:
+`docs/release-notes/v1.3.1-beta.*.md` for what changed since 1.3,
+`docs/TODO.md` for what is still open. No 1.4.0 release notes there yet.
+
+**Order on release day.** The number follows GitHub by itself, the texts do
+not. Once 1.4.0 is the latest release, the site says "1.4 is out" within an
+hour - with the 1.3 texts under it (reproduced locally). Merging first is
+wrong too: a push to `main` goes live at once and would describe 1.4 while the
+download is still 1.3. So: have the texts ready, publish the app release, then
+merge right away.
+
+Texts to change:
+
+- [ ] `includes/content/release.php`: `app_version` 1.4, `site_version`,
+      banner, announcement card, footer line. The banner still presents the
+      1.3 options as new.
+- [ ] Archiving is now a mode of its own with its own folder and list, not an
+      option: `release.php` and the features on `pages/download-tools.php`.
+- [ ] Linked collections: the app lets you choose which to include. "Nested
+      collections included" is outdated for the app in `release.php`,
+      `guide-cards/040-mod-manager.php` and `faq/015-workshop-manager.txt`.
+      It stays right for the web generator.
+- [ ] Requirements are checked automatically and missing mods can be added
+      with one click. The guide still calls the check an optional step.
+- [ ] Steam answers only about 20 mod pages in a row, so large collections take
+      time to check. Belongs in the guide or the FAQ.
+- [ ] `llms.txt`, by hand.
+- [ ] New screenshot, `includes/images/Workshop_Mod_Manager.png`. Needs Windows.
+
+Bug in the browser script, same as the one fixed in the app with beta.13:
+
+- [ ] `downloads/collection-downloader.user.js` counts pages for 30 entries but
+      fetches them with the size chosen on Steam. Against a copy of a 183-item
+      list it collects 70 at 10 per page, 140 at 20, 183 at 30. Fix: fetch every
+      page with `numperpage=30`, as the app does; raise `@version` and the
+      number on `pages/download-tools.php`.
 
 ## Design, in a session of its own
 
@@ -32,6 +71,12 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 
 ## Smaller things
 
+- **`docs/` is published with the site.** `https://softknight.de/docs/TODO.md`
+  answers 200, because the exclude list in `deploy.yml` does not name it.
+  Nothing secret, the repository is public, but probably not intended.
+- **The README is behind.** It describes deployment from a `staging` branch and
+  a `feedback/` directory; the site deploys from `main` and feedback runs
+  through GitHub issues.
 - **`llms.txt` stays manual.** It is a static text file and cannot include PHP,
   so it does not follow `content/release.php` like the rest. Either leave it, or
   serve it through PHP with a rewrite - which would mean introducing a root
