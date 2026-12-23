@@ -59,18 +59,25 @@ return [
     ],
 
     // ---------------------------------------------------------------
-    // Teaser for an upcoming app release, shown at the top of every page
+    // Teaser for an upcoming app release
     // ---------------------------------------------------------------
 
     /**
-     * Disappears by itself once the released version reaches 'version'.
-     * Remove the block to hide it earlier. Do not use {app_version} here:
-     * that is the current version, not the coming one.
+     * Takes the place of the banner below until the released version reaches
+     * 'version', then the banner comes back by itself. Remove the block to end
+     * it earlier. {app_version} is the current version, not the coming one.
      */
     'teaser' => [
         'version' => '1.4',
-        'title'   => 'Workshop Manager 1.4 arrives on December 25',
-        'text'    => 'A little something under the tree: a separate archive mode for the mods you want to keep, required mods checked automatically, and you choose which linked collections come along. Already using the app? It will offer you the update by itself.',
+        'title' => 'Workshop Manager 1.4 arrives on December 25',
+        'intro' => 'Hey gaming fans! There is a little something under the tree this year:',
+        'items' => [
+            '<b>A separate archive mode</b> for the mods you want to keep, with its own folder and its own list - so your collection and your game never get mixed up.',
+            '<b>Required mods are checked automatically.</b> If something is missing from your list, the app shows you what needs it and adds it with one click.',
+            '<b>You choose which linked collections come along</b>, instead of always getting all of them.',
+            '<b>Already using the app?</b> Just start it from December 25 on - it offers the update by itself and installs it with one click.',
+            'Found a problem or have an idea? Open an issue on GitHub - for the app under <a href="https://github.com/Vijabei/SteamWorkshopManager/issues" target="_blank" rel="noopener">SteamWorkshopManager</a>, for this site and the browser script under <a href="https://github.com/Vijabei/steamcmd-generator/issues" target="_blank" rel="noopener">steamcmd-generator</a>. You will get a notification when it is answered.',
+        ],
     ],
 
     // ---------------------------------------------------------------

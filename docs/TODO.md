@@ -15,8 +15,8 @@ wrong too: a push to `main` goes live at once and would describe 1.4 while the
 download is still 1.3. So: have the texts ready, publish the app release, then
 merge right away.
 
-The teaser for 1.4 (`teaser` in `release.php`) disappears by itself once 1.4 is
-the latest release. Remove its block with the 1.4 texts.
+The teaser for 1.4 (`teaser` in `release.php`) stands in for the banner and gives
+way to it by itself once 1.4 is the latest release. Remove its block with the 1.4 texts.
 
 Texts to change:
 
