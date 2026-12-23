@@ -45,6 +45,9 @@ class GuideNavigation {
     bindEvents() {
         window.addEventListener('hashchange', () => this.handleHash());
 
+        // Anchor scrolling can happen at any time, also after the load event
+        this.container.addEventListener('scroll', () => this.resetContainerScroll());
+
         // A card's height changes with the window width
         window.addEventListener('resize', () => this.fitHeightToCard());
 
@@ -70,13 +73,20 @@ class GuideNavigation {
         if (card) this.slider.style.height = card.offsetHeight + 'px';
     }
 
+    /**
+     * The card position is controlled via transform only. The browser's own
+     * anchor scrolling also moves the overflow:hidden container, which pushes
+     * the card out of view and leaves the guide empty.
+     */
+    resetContainerScroll() {
+        if (this.container.scrollLeft) this.container.scrollLeft = 0;
+        if (this.container.scrollTop) this.container.scrollTop = 0;
+    }
+
     showCard(index) {
         if (index < 0 || index >= this.cards.length) return;
 
-        // The browser's native anchor scrolling may have scrolled the
-        // overflow:hidden container horizontally - undo that, the card
-        // position is controlled via transform only.
-        this.container.scrollLeft = 0;
+        this.resetContainerScroll();
 
         this.slider.style.transform = `translateX(-${index * 100}%)`;
         this.currentIndex = index;
@@ -124,7 +134,7 @@ class GuideNavigation {
         // Images have their size by then, so this is also the point at which
         // the measured height is finally reliable.
         window.addEventListener('load', () => {
-            this.container.scrollLeft = 0;
+            this.resetContainerScroll();
             this.fitHeightToCard();
         });
     }

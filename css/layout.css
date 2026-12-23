@@ -152,10 +152,9 @@ main {
     width: 100%;
     align-items: flex-start;    /* Verhindert das Strecken der Cards */
 
-    /* The height is set from JS to the card on screen. Cards off to the side
-       are taller or shorter than it, so they have to be clipped here as well
-       - the container alone only clips sideways. */
-    overflow: hidden;
+    /* The height is set from JS to the card on screen. No overflow: hidden
+       here: the slider moves sideways as a whole and would clip away every
+       card but the first. The container clips, in both directions. */
 }
 
 /* Responsive adjustments */

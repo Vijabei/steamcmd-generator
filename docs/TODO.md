@@ -78,6 +78,8 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 
 - **The download page is too wide on a phone.** At 375 pixels the Tampermonkey
   card makes the page 621 wide, so it scrolls sideways. Seen 2026-12-23.
+- **Links to `guide.php#tampermonkey` lead nowhere in particular.** The guide has
+  no such anchor, so it opens on the first card. Linked from the download page.
 - **The README is behind.** It describes deployment from a `staging` branch and
   a `feedback/` directory; the site deploys from `main` and feedback runs
   through GitHub issues.
@@ -94,6 +96,16 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 ---
 
 # Verified
+
+## The guide showed only its first card (2026-12-23)
+
+Since the height change of 2026-08-20 cards 2 to 5 were blank on the live site,
+also behind "Learn More" on the front page: the slider had `overflow: hidden`
+and, being moved sideways as a whole, clipped away everything but the first
+card. Only the container clips now. Checked by what is painted under the
+numbered buttons, at 1200 and 375 pixels, by click and by link: all five cards
+show, heights match; the same check finds cards 2 to 5 blank on the old site.
+Measuring positions and heights, as in August, does not notice this.
 
 ## The 1.4 teaser and docs/ (2026-12-23)
 
