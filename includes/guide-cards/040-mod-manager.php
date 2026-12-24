@@ -153,6 +153,7 @@
                         <li>✅ OK to modify for your needs</li>
                         <li>✅ Can be shared and redistributed</li>
                         <li>ℹ️ Keep the copyright and licence notices, and say which files you changed</li>
+                        <li>ℹ️ The icon, the knight's helmet, is not included - all rights to it are reserved</li>
                         <li>ℹ️ Provided as is, without warranty</li>
                     </ul>
                 </div>

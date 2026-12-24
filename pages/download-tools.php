@@ -58,6 +58,13 @@ include '../includes/header.php';
             <p class="version-info">Windows 64-bit - free &amp; open source (Apache 2.0) - keeps itself up to date automatically</p>
             <p class="version-info">Requires the <a href="https://dotnet.microsoft.com/download/dotnet/8.0" target="_blank" rel="noopener">.NET 8.0 Desktop Runtime</a>. SteamCMD is downloaded by the app itself.</p>
         </div>
+
+        <div class="notice-box">
+            <h4>"Windows protected your PC"?</h4>
+            <p>The app is not code-signed yet, so Windows may show this message with <em>Unknown publisher</em> on the first start. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The message only means that the file carries no publisher signature. Every release is built by GitHub Actions from the <a href="<?php echo htmlspecialchars($release['links']['repo']); ?>" target="_blank" rel="noopener">public source code</a>.</p>
+        </div>
+
+        <p><strong>Like Workshop Manager?</strong> A <a href="<?php echo htmlspecialchars($release['links']['repo']); ?>" target="_blank" rel="noopener">star on GitHub</a> &#11088; helps more than it seems: free code signing for open-source projects is granted only to projects that are visibly in use, and stars are one of the signs that count. A signed app is the way to get rid of that message.</p>
     </div>
     
 <!-- TamperMonkey Section -->

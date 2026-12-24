@@ -67,6 +67,11 @@ not. Check on Steam with "Per page: 10" before changing anything:
 
 ## After the SignPath certificate is issued
 
+The application was declined for now, the project is not well enough known yet
+(2026-12-24). Until then the download page and the FAQ explain the Windows
+message, and the download page asks for a star on GitHub - there only, once.
+Take both out when the app is signed.
+
 The wording is fixed by their terms and must appear on the **homepage** and the
 **download page**, under a heading "Code signing policy":
 
