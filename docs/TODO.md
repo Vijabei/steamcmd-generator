@@ -15,22 +15,19 @@ wrong too: a push to `main` goes live at once and would describe 1.4 while the
 download is still 1.3. So: have the texts ready, publish the app release, then
 merge right away.
 
-The teaser for 1.4 (`teaser` in `release.php`) stands in for the banner and gives
-way to it by itself once 1.4 is the latest release. Keep it until then; remove
-its block, `css/components/festive.css` and the two images afterwards.
-
-**The texts are drafted, on the session branch only (2026-12-23). Do not merge
-before 1.4.0 is released.** Written against the app's `beta` branch at beta.15.
+**Everything is ready on the session branch (2026-12-24). Do not merge before
+1.4.0 is released.** Checked against the final release notes, the code of 1.4.0
+and `docs/website/softknight-1.4.0.md` in the app's repository. The start in
+archive mode after an update from 1.3 stands in the release notes, but is still
+on the app's "not yet tested" list.
 
 Before the merge:
 
-- [ ] Compare the texts with the final 1.4.0; tests of the app are still
-      running. They rely on: the mode switch and what an archive holds, the
-      automatic check with adding by one click, the choice above 20 mods, the
-      choice of linked collections, the repaired cleanup, and the start in
-      archive mode for people who used the 1.3 options (the last one is on the
-      app's "not yet tested" list). Pause lengths are left out on purpose.
-- [ ] New screenshot, `includes/images/Workshop_Mod_Manager.png`. Needs Windows.
+- [ ] `releases/latest` of the app is v1.4.0.
+- [ ] `docs/ROADMAP.md` is on the app's `main` branch; the banner links to it.
+
+The 1.4 teaser goes away with this merge. How it works stays in the code
+(`teaser` in `release.php`, `css/components/festive.css`).
 
 Merge with a merge commit (`--no-ff`): the sitemap dates the pages by the day
 they reached `main`, a fast-forward would keep the day they were drafted.

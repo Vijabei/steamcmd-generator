@@ -12,8 +12,8 @@
 
                     <!-- Screenshot -->
                     <div class="app-preview">
-                        <img src="/includes/images/Workshop_Mod_Manager.png" alt="Workshop Mod Manager showing an imported collection with mod titles, sizes and status" class="app-screenshot">
-                        <p class="caption">The Mod Manager with an imported collection, ready to install</p>
+                        <img src="/includes/images/workshop-manager.webp" width="2000" height="1089" alt="Workshop Mod Manager in install mode: mod list with titles, sizes and status, and the details of the selected mod" class="app-screenshot">
+                        <p class="caption">The Mod Manager in install mode, with the details of the selected mod on the right</p>
                     </div>
 
                     <div class="notice-box info">
@@ -37,10 +37,11 @@
                         <li><span role="img" aria-label="stop button">⏹️</span> Full control: progress display and cancel at any time</li>
                         <li><span role="img" aria-label="framed picture">🖼️</span> Shows each mod's preview image, tags and full description, properly formatted</li>
                         <li><span role="img" aria-label="link">🔗</span> Checks required mods and DLC automatically and adds missing mods with one click</li>
+                        <li><span role="img" aria-label="key">🔑</span> Uses your own Steam account for mods that cannot be downloaded anonymously, if you want</li>
                         <li><span role="img" aria-label="card index dividers">🗂️</span> A separate archive mode for mods you want to keep, with its own folder and list</li>
                         <li><span role="img" aria-label="books">📚</span> Keeps a local library of every mod you installed, so details survive a mod being removed from the Workshop</li>
                         <li><span role="img" aria-label="outbox tray">📤</span> Exports that library as Markdown files for your notes or a server wiki</li>
-                        <li><span role="img" aria-label="artist palette">🎨</span> Dark and light theme</li>
+                        <li><span role="img" aria-label="artist palette">🎨</span> Dark and light theme, text size from 90 to 150 %, and help beside every setting</li>
                         <li><span role="img" aria-label="counterclockwise arrows">🔄</span> Keeps itself up to date - new versions install with one click, on a stable or beta channel</li>
                     </ul>
                 </div>
@@ -58,7 +59,7 @@
                         <li><strong>Pick your mods:</strong> browse the Workshop on the "Workshop Browser" tab and click
                             <em>Add this collection / mod to list</em> - or simply paste a collection URL into the "Add mods" field.
                             Your Steam subscriptions can be collected the same way after logging in inside the browser tab.</li>
-                        <li><strong>Install:</strong> review the mod list (titles, sizes, status) and click <em>Install Mods</em>.
+                        <li><strong>Install:</strong> on the "Mods &amp; Install" tab, review the mod list (titles, sizes, status) and click <em>Install Mods</em>.
                             The app downloads everything in batches, retries failures and marks each mod as installed.</li>
                         <li><strong>Stay up to date:</strong> later, just add the same collection again -
                             already installed mods are skipped and available updates are shown.</li>
@@ -80,6 +81,21 @@
                             the description. Have a look there if a mod does not work - you can add the missing one from the
                             built-in browser.</li>
                     </ul>
+                </div>
+
+                <!-- Steam account -->
+                <div class="card sub-card" id="steam-account">
+                    <h3>Mods that need a Steam account</h3>
+                    <p>Most mods can be downloaded without an account. Some cannot, for example those of games you have to own.
+                    For these the app can use your own Steam account:</p>
+                    <ol>
+                        <li>Open <em>Settings</em>, <em>Downloading</em> and enter your Steam account name.</li>
+                        <li>Click <em>Sign in...</em> - SteamCMD opens in a window of its own. Type your password there and, if asked,
+                            the Steam Guard code.</li>
+                        <li>Install as usual. The app still downloads anonymously first and uses your account only for the mods
+                            that fail without it. You can change that in the settings.</li>
+                    </ol>
+                    <p>SteamCMD keeps the sign-in. The app stores only the account name and never sees or stores your password.</p>
                 </div>
 
                 <!-- Archive mode -->

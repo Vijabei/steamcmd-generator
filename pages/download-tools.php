@@ -34,6 +34,10 @@ include '../includes/header.php';
                 <p>Checks which other mods and DLC your mods require, and adds missing mods with one click</p>
             </div>
             <div class="feature">
+                <h3>Your Steam Account, If Needed</h3>
+                <p>Mods that cannot be downloaded anonymously can use your own Steam account - you sign in in SteamCMD's own window, the app never sees or stores your password</p>
+            </div>
+            <div class="feature">
                 <h3>An Archive Mode</h3>
                 <p>Keeps mods outside of your games, in a folder of their own - with readable names, Workshop dates, images and all details</p>
             </div>

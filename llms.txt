@@ -53,6 +53,8 @@ Collections are resolved via the official Steam Web API
 - The full Steam client is NOT required - SteamCMD (free, from Valve) is enough.
 - Downloads use SteamCMD's anonymous login; a few games restrict workshop
   downloads to logged-in owners, those items fail (publisher restriction).
+  The Workshop Manager can download them with the user's own Steam account;
+  the password is typed into SteamCMD's window, the app never sees or stores it.
 - Mods land in steamapps/workshop/content/<gameid>/<modid> and must then be
   copied to the game's own mod folder (the Workshop Manager does this
   automatically).
