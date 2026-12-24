@@ -21,7 +21,7 @@ return [
     // Versions
     // ---------------------------------------------------------------
 
-    /** Version of this website, shown in the footer. */
+    /** Version of this website. Shown in the footer only, the app comes first. */
     'site_version' => '2.7',
 
     /**
@@ -80,7 +80,7 @@ return [
     // ---------------------------------------------------------------
 
     'banner' => [
-        'title' => '&#127881; Version {site_version} - Workshop Manager {app_version} is out',
+        'title' => '&#127881; Workshop Manager {app_version} is out',
         'intro' => 'Hey gaming fans! Here is what\'s new - the full list is in the <a href="https://github.com/Vijabei/SteamWorkshopManager/releases/latest" target="_blank" rel="noopener">release notes</a>:',
         'items' => [
             '<b>Install or archive - two modes.</b> <i>Install for games</i> lays mods out the way the game expects. <i>Archive</i> keeps them in a folder of its own: named by title, with the Workshop dates, the preview image, a link to the Workshop page, an info file and a folder per collection. The gallery images can be saved too, if you switch that on.',
