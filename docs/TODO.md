@@ -1,41 +1,15 @@
 # Open work
 
-Last reviewed 2026-12-23, when the work for Workshop Manager 1.4 started.
+Last reviewed 2026-12-25, after 1.4.0 went live.
 
-## Workshop Manager 1.4 (release on 2026-12-25)
+## Releasing
 
-The app's state is on the `beta` branch of SteamWorkshopManager:
-`docs/release-notes/v1.3.1-beta.*.md` for what changed since 1.3,
-`docs/TODO.md` for what is still open. No 1.4.0 release notes there yet.
+The number follows GitHub by itself, the texts do not. Have them ready on a
+branch, publish the app release, then merge at once with `--no-ff`: the sitemap
+dates the pages by the day they reached `main`. A teaser beforehand is built in
+(`teaser` in `release.php`, Christmas dress in `css/components/festive.css`).
 
-**Order on release day.** The number follows GitHub by itself, the texts do
-not. Once 1.4.0 is the latest release, the site says "1.4 is out" within an
-hour - with the 1.3 texts under it (reproduced locally). Merging first is
-wrong too: a push to `main` goes live at once and would describe 1.4 while the
-download is still 1.3. So: have the texts ready, publish the app release, then
-merge right away.
-
-**Everything is ready on the session branch (2026-12-24). Do not merge before
-1.4.0 is released.** Checked against the final release notes, the code of 1.4.0
-and `docs/website/softknight-1.4.0.md` in the app's repository. The start in
-archive mode after an update from 1.3 stands in the release notes, but is still
-on the app's "not yet tested" list.
-
-Before the merge:
-
-- [ ] `releases/latest` of the app is v1.4.0.
-- [ ] `docs/ROADMAP.md` is on the app's `main` branch; the banner links to it.
-
-The 1.4 teaser goes away with this merge. How it works stays in the code
-(`teaser` in `release.php`, `css/components/festive.css`).
-
-Merge with a merge commit (`--no-ff`): the sitemap dates the pages by the day
-they reached `main`, a fast-forward would keep the day they were drafted.
-
-After the merge:
-
-- [ ] `https://softknight.de/sitemap.xml` shows the new dates. It is built by the
-      deployment (`.github/scripts/build-sitemap.sh`), no upload by hand.
+## Browser script
 
 To clarify - the browser script, same pattern as the bug fixed in the app with
 beta.13. Vijabei remembers it setting 30 by itself; the code, live and here, does
@@ -102,6 +76,12 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 ---
 
 # Verified
+
+## The site for 1.4.0 (2026-12-25)
+
+Live and checked there: all five pages at 1200 pixels or phone width, all
+guide cards, every outside link, the icons, the sitemap built by the
+deployment (it replaced the old one), the generator. `docs/` answers 403.
 
 ## The guide showed only its first card (2026-12-23)
 
