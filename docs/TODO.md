@@ -25,9 +25,8 @@ not. Check on Steam with "Per page: 10" before changing anything:
 ## From the access log of 18 to 25 December
 
 - [ ] Four requests ended in a 500 (2026-12-18 19:35, 12-19 21:29, 12-20 11:23
-      twice, the last two from the browser script). Hetzner announced maintenance
-      on the server that week, but requests around those times were answered
-      normally, so the link is unproven. The cause is only in the error log.
+      twice, the last two from the browser script). Not the maintenance at
+      Hetzner: that ran between 0:00 and 0:45. The cause is only in the error log.
 
 Decided by Vijabei on 2026-12-25: no imprint, the site is a private offer. The FAQ
 text on data stays as it is; the host's access log is deleted step by step.
@@ -91,7 +90,7 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 ## The guide's old address (2026-12-25)
 
 `/pages/setup-guide.php` redirects to `guide.php` and is left out of the sitemap.
-Checked locally, not live yet.
+Published 2026-12-25.
 
 ## HTTPS redirect and input checks (2026-12-25)
 
