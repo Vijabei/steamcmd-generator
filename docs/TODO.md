@@ -24,16 +24,12 @@ not. Check on Steam with "Per page: 10" before changing anything:
 
 ## From the access log of 18 to 25 December
 
-- [ ] After the next deployment: `http://softknight.de/`, a page below `/pages/`
-      and the browser script must answer 301 to HTTPS, and HTTPS must answer 200.
 - [ ] Four requests ended in a 500 (2026-12-18 19:35, 12-19 21:29, 12-20 11:23
-      twice, the last two from the browser script). The cause is only in the
-      error log at Hetzner.
-- [ ] To clarify: whether the site needs an imprint; there is none.
-- [ ] To clarify: the FAQ says IP addresses are logged "in rare cases", the
-      host's access log holds the full address of every visit.
-- [ ] `/pages/setup-guide.php` is still requested and answers 404; redirect it to
-      the guide.
+      twice, the last two from the browser script). Not the maintenance at
+      Hetzner: that ran between 0:00 and 0:45. The cause is only in the error log.
+
+Decided by Vijabei on 2026-12-25: no imprint, the site is a private offer. The FAQ
+text on data stays as it is; the host's access log is deleted step by step.
 
 ## Design, in a session of its own
 
@@ -91,9 +87,14 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 
 # Verified
 
+## The guide's old address (2026-12-25)
+
+`/pages/setup-guide.php` redirects to `guide.php` and is left out of the sitemap.
+Published 2026-12-25.
+
 ## HTTPS redirect and input checks (2026-12-25)
 
-Checked on a local Apache with a certificate, not live yet. Pages and the browser
+Live and checked there, before that on a local Apache with a certificate. Pages and the browser
 script redirect from HTTP to HTTPS, path and query kept; `localhost` and foreign
 host names are not redirected. It sits in `includes/https.php` and
 `downloads/.htaccess`, not in a root `.htaccess`: the deployment would overwrite

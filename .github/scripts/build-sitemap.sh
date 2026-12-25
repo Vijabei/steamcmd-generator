@@ -3,7 +3,7 @@
 #
 #   build-sitemap.sh https://example.com > sitemap.xml
 #
-# Every page in pages/ is listed, so a new page cannot be forgotten. <lastmod>
+# Every page in pages/ is listed except redirects, so a new page cannot be forgotten. <lastmod>
 # is the day a page's own content last changed on this branch. --first-parent
 # makes that the day of the merge, not the day a text was drafted. The shared
 # header and footer do not count: they would give every page the same date.
@@ -38,6 +38,7 @@ echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
 entry "" index.php includes/content/release.php
 for page in pages/*.php; do
     case "$page" in
+        pages/setup-guide.php) ;;  # only a redirect to the guide
         pages/guide.php) entry "$page" "$page" includes/guide-cards ;;
         pages/faq.php)   entry "$page" "$page" includes/faq ;;
         *)               entry "$page" "$page" ;;
