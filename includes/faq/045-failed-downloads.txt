@@ -1,5 +1,6 @@
 Why do some mods fail to download?
-<p>The tools use SteamCMD with an <b>anonymous</b> login. Most games allow anonymous workshop downloads, but some publishers restrict their workshop content to logged-in Steam accounts that own the game. Those items will fail with anonymous access - that is a restriction by the publisher, not a bug in the tools.</p>
+<p>By default the tools use SteamCMD with an <b>anonymous</b> login. Most games allow anonymous workshop downloads, but some publishers restrict their workshop content to logged-in Steam accounts that own the game. Those items will fail with anonymous access - that is a restriction by the publisher, not a bug in the tools.</p>
+<p><b>What you can do:</b> the Workshop Manager can download such mods with your own Steam account, as long as it owns the game. Enter your account name under <i>Settings, Downloading, Steam account</i> and click <i>Sign in...</i>. You type your password in SteamCMD's own window; the app never sees or stores it. The <a href="guide.php#steam-account">guide</a> shows the steps.</p>
 <p>Other common reasons:</p>
 <ul>
     <li>The mod was removed or hidden by its author (it may still be listed in an old collection)</li>

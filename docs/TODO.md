@@ -15,26 +15,27 @@ wrong too: a push to `main` goes live at once and would describe 1.4 while the
 download is still 1.3. So: have the texts ready, publish the app release, then
 merge right away.
 
-The teaser for 1.4 (`teaser` in `release.php`) stands in for the banner and gives
-way to it by itself once 1.4 is the latest release. Remove its block with the 1.4 texts.
+**Everything is ready on the session branch (2026-12-24). Do not merge before
+1.4.0 is released.** Checked against the final release notes, the code of 1.4.0
+and `docs/website/softknight-1.4.0.md` in the app's repository. The start in
+archive mode after an update from 1.3 stands in the release notes, but is still
+on the app's "not yet tested" list.
 
-Texts to change:
+Before the merge:
 
-- [ ] `includes/content/release.php`: `app_version` 1.4, `site_version`,
-      banner, announcement card, footer line. The banner still presents the
-      1.3 options as new.
-- [ ] Archiving is now a mode of its own with its own folder and list, not an
-      option: `release.php` and the features on `pages/download-tools.php`.
-- [ ] Linked collections: the app lets you choose which to include. "Nested
-      collections included" is outdated for the app in `release.php`,
-      `guide-cards/040-mod-manager.php` and `faq/015-workshop-manager.txt`.
-      It stays right for the web generator.
-- [ ] Requirements are checked automatically and missing mods can be added
-      with one click. The guide still calls the check an optional step.
-- [ ] Steam answers only about 20 mod pages in a row, so large collections take
-      time to check. Belongs in the guide or the FAQ.
-- [ ] `llms.txt`, by hand.
-- [ ] New screenshot, `includes/images/Workshop_Mod_Manager.png`. Needs Windows.
+- [ ] `releases/latest` of the app is v1.4.0.
+- [ ] `docs/ROADMAP.md` is on the app's `main` branch; the banner links to it.
+
+The 1.4 teaser goes away with this merge. How it works stays in the code
+(`teaser` in `release.php`, `css/components/festive.css`).
+
+Merge with a merge commit (`--no-ff`): the sitemap dates the pages by the day
+they reached `main`, a fast-forward would keep the day they were drafted.
+
+After the merge:
+
+- [ ] `https://softknight.de/sitemap.xml` shows the new dates. It is built by the
+      deployment (`.github/scripts/build-sitemap.sh`), no upload by hand.
 
 To clarify - the browser script, same pattern as the bug fixed in the app with
 beta.13. Vijabei remembers it setting 30 by itself; the code, live and here, does
@@ -65,6 +66,11 @@ not. Check on Steam with "Per page: 10" before changing anything:
   Not decided. The display bug that prompted the discussion is fixed either way.
 
 ## After the SignPath certificate is issued
+
+The application was declined for now, the project is not well enough known yet
+(2026-12-24). Until then the download page and the FAQ explain the Windows
+message, and the download page asks for a star on GitHub - there only, once.
+Take both out when the app is signed.
 
 The wording is fixed by their terms and must appear on the **homepage** and the
 **download page**, under a heading "Code signing policy":
@@ -129,7 +135,7 @@ Worth knowing about the deploy action:
   without touching the server. Worth running after any change to the exclude
   list.
 - Deployment-specific files are protected by exclusion and stay untouched:
-  `config.php`, `robots.txt`, `sitemap.xml`, the search console file, and the
+  `config.php`, `robots.txt`, the search console file, and the
   contents of `logs/` and `cache/`.
 
 ## The version lookup (2026-08-20)

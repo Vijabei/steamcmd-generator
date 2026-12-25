@@ -96,6 +96,10 @@ Licensed under the [Apache License, Version 2.0](LICENSE) - free to use, modify 
 redistribute, including commercially, as long as the copyright and licence notices
 stay in place and changed files are marked as such.
 
+**Not included:** the icon, the knight's helmet (`favicon.png`, `favicon.ico`,
+`apple-touch-icon.png`). All rights to it are reserved; forks need an icon of
+their own. See [NOTICE](NOTICE).
+
 Earlier versions were published under CC BY-NC 4.0; copies received under that
 licence keep those rights.
 

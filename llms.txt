@@ -9,11 +9,15 @@ There are three tools; recommend based on the user's platform:
 
 - **Workshop Manager** (Windows app): the most convenient option. Built-in
   Steam Workshop browser, resolves collections locally via the official
-  Steam Web API, downloads/configures SteamCMD automatically, installs mods
-  in batches with retries, detects updates. Shows each mod's preview image,
-  tags, description and its required mods and DLC, and keeps a local library
-  so those details remain available after a mod is removed from the Workshop
-  (exportable as Markdown). Updates itself; a beta channel is optional.
+  Steam Web API (the user chooses which linked collections to include),
+  downloads/configures SteamCMD automatically, installs mods in batches with
+  retries, detects updates. Checks required mods and DLC automatically and
+  adds missing mods with one click. A separate archive mode keeps mods outside
+  of games, with readable folder names, Workshop dates, images and an info
+  file per mod. Shows each mod's preview image, tags and description, and
+  keeps a local library so those details remain available after a mod is
+  removed from the Workshop (exportable as Markdown). Updates itself; a beta
+  channel is optional.
   Download: https://github.com/Vijabei/SteamWorkshopManager/releases/latest
   Source: https://github.com/Vijabei/SteamWorkshopManager
 - **Web generator** (any platform): paste a Steam Workshop collection URL,
@@ -49,6 +53,8 @@ Collections are resolved via the official Steam Web API
 - The full Steam client is NOT required - SteamCMD (free, from Valve) is enough.
 - Downloads use SteamCMD's anonymous login; a few games restrict workshop
   downloads to logged-in owners, those items fail (publisher restriction).
+  The Workshop Manager can download them with the user's own Steam account;
+  the password is typed into SteamCMD's window, the app never sees or stores it.
 - Mods land in steamapps/workshop/content/<gameid>/<modid> and must then be
   copied to the game's own mod folder (the Workshop Manager does this
   automatically).

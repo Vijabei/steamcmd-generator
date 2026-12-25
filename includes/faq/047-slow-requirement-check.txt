@@ -1,0 +1,10 @@
+Why does the Workshop Manager take so long to check requirements?
+<p>Which other mods a mod needs is only shown on its own Workshop page, so the app has to read one page per mod. Steam answers about 20 of those in a row and then refuses for a while. That is Steam's limit, and the app respects it.</p>
+<p>For more than 20 mods the app therefore asks what you prefer:</p>
+<ul>
+    <li><b>all at once</b> - it waits whenever Steam refuses and then goes on,</li>
+    <li><b>in steps</b> - a few mods at a time with a pause in between,</li>
+    <li><b>not now</b> - the mods are checked before they are installed.</li>
+</ul>
+<br>
+<p>You can cancel the check at any time. Downloading the mods themselves is not affected by this limit.</p>

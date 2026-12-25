@@ -62,7 +62,9 @@ $pageDescription = defined('PAGE_DESCRIPTION') ? PAGE_DESCRIPTION : SITE_DESCRIP
 <?php if ($showTeaser): ?>
     <link rel="stylesheet" href="<?php echo $cssPath; ?>/components/festive.css">
 <?php endif; ?>
-    <link rel="icon" href="<?php echo $faviconPath; ?>" type="image/png">
+    <link rel="icon" href="<?php echo $isSubDirectory ? '..' : '.'; ?>/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="<?php echo $faviconPath; ?>" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="<?php echo $isSubDirectory ? '..' : '.'; ?>/apple-touch-icon.png">
     <script src="<?php echo $jsPath; ?>/theme.js"></script>
 </head>
 <body>
