@@ -66,7 +66,6 @@ return [
      * Takes the place of the banner below until the released version reaches
      * 'version', then the banner comes back by itself. Remove the block to end
      * it earlier. {app_version} is the current version, not the coming one.
-     * It comes in Christmas dress: css/components/festive.css.
      */
     // 'teaser' => [
     //     'version' => '1.5',
@@ -75,12 +74,18 @@ return [
     //     'items'   => ['...'],
     // ],
 
+    /**
+     * Christmas dress for the banner - red, with gift and Santa hat, see
+     * css/components/festive.css. Last day it is shown, German time.
+     */
+    'festive_until' => '2027-01-06',
+
     // ---------------------------------------------------------------
     // Announcement banner, shown at the top of every page
     // ---------------------------------------------------------------
 
     'banner' => [
-        'title' => '&#127881; Workshop Manager {app_version} is out',
+        'title' => 'Workshop Manager {app_version} is out',
         'intro' => 'Hey gaming fans! Here is what\'s new - the full list is in the <a href="https://github.com/Vijabei/SteamWorkshopManager/releases/latest" target="_blank" rel="noopener">release notes</a>:',
         'items' => [
             '<b>Install or archive - two modes.</b> <i>Install for games</i> lays mods out the way the game expects. <i>Archive</i> keeps them in a folder of its own: named by title, with the Workshop dates, the preview image, a link to the Workshop page, an info file and a folder per collection. The gallery images can be saved too, if you switch that on.',
