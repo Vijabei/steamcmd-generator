@@ -7,7 +7,8 @@ Last reviewed 2026-12-25, after 1.4.0 went live.
 The number follows GitHub by itself, the texts do not. Have them ready on a
 branch, publish the app release, then merge at once with `--no-ff`: the sitemap
 dates the pages by the day they reached `main`. A teaser beforehand is built in
-(`teaser` in `release.php`, Christmas dress in `css/components/festive.css`).
+(`teaser` in `release.php`). The Christmas dress goes by date (`festive_until`,
+now 2027-01-06) and ends by itself.
 
 ## Browser script
 

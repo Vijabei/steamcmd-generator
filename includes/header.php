@@ -24,6 +24,11 @@ require_once __DIR__ . '/content/loader.php';
 // The teaser is only for a release that is not out yet
 $showTeaser = isset($release['teaser'])
     && release_compare_versions($release['app_version'], $release['teaser']['version']) < 0;
+
+// Christmas dress, up to and including the given day
+$festive = isset($release['festive_until'])
+    && (new DateTime('now', new DateTimeZone('Europe/Berlin')))->format('Y-m-d') <= $release['festive_until'];
+
 $banner = $showTeaser ? $release['teaser'] : $release['banner'];
 $imagePath = ($isSubDirectory ? '..' : '.') . '/includes/images';
 
@@ -59,7 +64,7 @@ $pageDescription = defined('PAGE_DESCRIPTION') ? PAGE_DESCRIPTION : SITE_DESCRIP
     <link rel="stylesheet" href="<?php echo $cssPath; ?>/components.css">
     <link rel="stylesheet" href="<?php echo $cssPath; ?>/themes/dark.css">
     <link rel="stylesheet" href="<?php echo $cssPath; ?>/themes/steam.css">
-<?php if ($showTeaser): ?>
+<?php if ($festive): ?>
     <link rel="stylesheet" href="<?php echo $cssPath; ?>/components/festive.css">
 <?php endif; ?>
     <link rel="icon" href="<?php echo $isSubDirectory ? '..' : '.'; ?>/favicon.ico" sizes="16x16 32x32 48x48">
@@ -70,15 +75,15 @@ $pageDescription = defined('PAGE_DESCRIPTION') ? PAGE_DESCRIPTION : SITE_DESCRIP
 <body>
     <?php include 'navigation.php'; ?>
     <main class="container">
-    <div class="warning<?php echo $showTeaser ? ' festive' : ''; ?>">
-<?php if ($showTeaser): ?>
+    <div class="warning<?php echo $festive ? ' festive' : ''; ?>">
+<?php if ($festive): ?>
       <img class="festive-hat" src="<?php echo $imagePath; ?>/santa-hat.svg" width="66" height="55" alt="">
 <?php endif; ?>
       <div class="warning-header">
-<?php if ($showTeaser): ?>
+<?php if ($festive): ?>
         <img class="festive-gift" src="<?php echo $imagePath; ?>/christmas-gift.svg" width="64" height="64" alt="">
 <?php endif; ?>
-        <strong><?php echo $banner['title']; ?></strong>
+        <strong><?php echo ($festive ? '' : '&#127881; ') . $banner['title']; ?></strong>
         <button class="collapse-toggle" aria-expanded="true" aria-controls="warning-content">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron-icon">
             <polyline points="6 9 12 15 18 9"></polyline>
