@@ -42,7 +42,15 @@ function anonymizeIp($ip) {
     return 'unknown';
 }
 
-function logButtonClick($type = 'download', $source = 'web') {
+/**
+ * Makes a client-supplied value safe for a one-line log entry: control
+ * characters (line breaks above all) would let a visitor forge entries.
+ */
+function cleanForLog($value) {
+    return substr(preg_replace('/[\x00-\x1F\x7F]+/', ' ', (string)$value), 0, 500);
+}
+
+function logButtonClick($type, $source) {
     $logDir = __DIR__ . '/logs';
     $logFile = $logDir . '/user_interactions.log';
 
@@ -56,7 +64,7 @@ function logButtonClick($type = 'download', $source = 'web') {
         $type,
         $source,
         anonymizeIp($_SERVER['REMOTE_ADDR'] ?? ''),
-        $_SERVER['HTTP_USER_AGENT'] ?? 'unknown'
+        cleanForLog($_SERVER['HTTP_USER_AGENT'] ?? 'unknown')
     );
 
     if (@file_put_contents($logFile, $logEntry, FILE_APPEND | LOCK_EX) === false) {
@@ -68,7 +76,14 @@ function logButtonClick($type = 'download', $source = 'web') {
 if (isset($_GET['countButtonClick'])) {
     $type = $_GET['type'] ?? 'download';
     $source = $_GET['source'] ?? 'web';
-    logButtonClick($type, $source);
+
+    // Only the values our own pages and the browser script send are counted
+    if (in_array($type, ['download', 'clipboard'], true)
+        && in_array($source, ['web', 'tampermonkey'], true)) {
+        logButtonClick($type, $source);
+    } else {
+        http_response_code(400);
+    }
     exit;
 }
 
@@ -101,7 +116,7 @@ class WorkshopCollectionProcessor {
             date('Y-m-d H:i:s'),
             $url,
             anonymizeIp($_SERVER['REMOTE_ADDR'] ?? ''),
-            $_SERVER['HTTP_USER_AGENT'] ?? 'unknown'
+            cleanForLog($_SERVER['HTTP_USER_AGENT'] ?? 'unknown')
         );
 
         if (@file_put_contents($this->logFile, $logEntry, FILE_APPEND | LOCK_EX) === false) {
@@ -142,6 +157,11 @@ class WorkshopCollectionProcessor {
     }
 
     private function getValidatedURL($url) {
+        // PHP turns "collectionURL[]=..." into an array
+        if (!is_string($url)) {
+            throw new Exception('Invalid URL format');
+        }
+
         $url = filter_var(trim($url), FILTER_SANITIZE_URL);
 
         if (!preg_match('~^(?:f|ht)tps?://~i', $url)) {
@@ -407,7 +427,8 @@ header('X-Frame-Options: DENY');
 if (isset($_POST['modIds']) && isset($_POST['appId'])) {
     // Mod id list from the Tampermonkey script
     try {
-        $modIds = json_decode($_POST['modIds']);
+        // PHP turns "modIds[]=..." into an array; that is not a JSON list
+        $modIds = is_string($_POST['modIds']) ? json_decode($_POST['modIds']) : null;
         $commands = generateCommandsFromModList($modIds, $_POST['appId']);
         echo json_encode([
             'success' => true,

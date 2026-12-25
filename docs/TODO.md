@@ -22,6 +22,19 @@ not. Check on Steam with "Per page: 10" before changing anything:
       page with `numperpage=30`, as the app does; raise `@version` and the
       number on `pages/download-tools.php`.
 
+## From the access log of 18 to 25 December
+
+- [ ] After the next deployment: `http://softknight.de/`, a page below `/pages/`
+      and the browser script must answer 301 to HTTPS, and HTTPS must answer 200.
+- [ ] Four requests ended in a 500 (2026-12-18 19:35, 12-19 21:29, 12-20 11:23
+      twice, the last two from the browser script). The cause is only in the
+      error log at Hetzner.
+- [ ] To clarify: whether the site needs an imprint; there is none.
+- [ ] To clarify: the FAQ says IP addresses are logged "in rare cases", the
+      host's access log holds the full address of every visit.
+- [ ] `/pages/setup-guide.php` is still requested and answers 404; redirect it to
+      the guide.
+
 ## Design, in a session of its own
 
 - **More green.** The accent is used sparingly today. The view here is that a
@@ -77,6 +90,18 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 ---
 
 # Verified
+
+## HTTPS redirect and input checks (2026-12-25)
+
+Checked on a local Apache with a certificate, not live yet. Pages and the browser
+script redirect from HTTP to HTTPS, path and query kept; `localhost` and foreign
+host names are not redirected. It sits in `includes/https.php` and
+`downloads/.htaccess`, not in a root `.htaccess`: the deployment would overwrite
+one that lives on the server. Stylesheets and images still answer over HTTP.
+
+`generate.php` answers arrays in place of text with an error message instead of a
+500, and the click counter logs only the values the site and the script send;
+anything else gets a 400 and no log line.
 
 ## The site for 1.4.0 (2026-12-25)
 

@@ -1,4 +1,8 @@
 <?php
+require_once __DIR__ . '/https.php';
+require_once 'config.php';
+redirect_to_https();
+
 // Stelle sicher, dass die Session sicher gestartet wird
 if (session_status() === PHP_SESSION_NONE) {
     $session_opts = array(
@@ -15,8 +19,6 @@ header("Content-Security-Policy: default-src 'self';");
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
-
-require_once 'config.php';
 
 // Release content (versions, banner, links) - one file drives them all
 require_once __DIR__ . '/content/loader.php';
