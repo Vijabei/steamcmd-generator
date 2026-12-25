@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Steam Workshop Downloader (Collection & Personal) Enhanced
 // @namespace    https://softknight.de/
-// @version      1.5.0
-// @description  Generate SteamCMD download commands for Steam Workshop collections and personal subscriptions with multi-page support
+// @version      1.6.0
+// @description  Generate SteamCMD download commands for Steam Workshop collections, your subscriptions and all mods of an author, across all pages
 // @author       SoftKnight
 // @match        https://steamcommunity.com/sharedfiles/filedetails/?id=*
 // @match        https://steamcommunity.com/workshop/filedetails/?id=*
@@ -19,11 +19,46 @@
 (function() {
     'use strict';
 
+    // How a profile's lists are read - subscriptions, an author's items,
+    // favourites. The same rules as the Workshop Manager's collector
+    // (WorkshopListPages.cs); see docs/steam-list-pages.md before changing
+    // them, and change both.
+    const ListRules = {
+        // Steam shows up to 30 per page if asked; without asking, an
+        // author's items come 9 to a page and subscriptions as the reader
+        // last chose (10, 20 or 30). Every page is fetched with 30.
+        perPage: 30,
+
+        // From this many mods on, ask before reading a whole list.
+        largeList: 500,
+
+        // Subscription lists carry a ".workshopItemSubscription" per item;
+        // lists of published items and favourites only have the item links.
+        parseIds(doc) {
+            const subscribed = Array.from(doc.querySelectorAll('.workshopItemSubscription'))
+                .map(el => (el.id.match(/Subscription(\d+)/) || [])[1])
+                .filter(Boolean);
+            return subscribed.length ? subscribed
+                : Array.from(doc.querySelectorAll('.workshopItem a[data-publishedfileid]'))
+                    .map(el => el.dataset.publishedfileid);
+        },
+
+        // Locale-independent: the largest number in the paging info is the
+        // total, whatever the interface language and thousands separator
+        // ("Showing 1-30 of 1,283 entries" / "1-30 von 1.283" / "1 283").
+        total(doc) {
+            const text = doc.querySelector('.workshopBrowsePagingInfo')?.textContent || '';
+            const numbers = (text.replace(/[.,\s\u00a0]/g, '').match(/\d+/g) || []).map(Number);
+            return numbers.length ? Math.max(...numbers) : 0;
+        }
+    };
+
     // State management for mod collection
     const ModCollector = {
         modIds: new Set(),
         currentPage: 1,
         totalPages: 1,
+        total: 0,
         isCollecting: false,
         appId: null,
 
@@ -34,19 +69,11 @@
         },
 
         async initialize() {
-            // Extract total pages from pagination.
-            // Locale-independent: the largest number in the paging info is
-            // the total item count, regardless of the Steam UI language
-            // ("Showing 1-30 of 129 entries" / "1-30 von 129 Ergebnissen").
-            const paginationText = document.querySelector('.workshopBrowsePagingInfo')?.textContent;
-            if (paginationText) {
-                const numbers = (paginationText.replace(/[., ]/g, '').match(/\d+/g) || []).map(Number);
-                if (numbers.length > 0) {
-                    this.totalPages = Math.max(1, Math.ceil(Math.max(...numbers) / 30));
-                }
-            }
+            this.total = ListRules.total(document);
+            this.totalPages = Math.max(1, Math.ceil(this.total / ListRules.perPage));
 
-            // Extract appId from URL params
+            // A game filter in the address; the server works out each mod's
+            // game anyway and uses this only for mods it cannot resolve
             const urlParams = new URLSearchParams(window.location.search);
             this.appId = urlParams.get('appid');
         }
@@ -185,20 +212,60 @@
         },
 
         async handleCollectClick() {
-            if (ModCollector.isCollecting) return;
+            const button = document.querySelector('.sk-collect-button');
+
+            // A second click while collecting cancels
+            if (ModCollector.isCollecting) {
+                ModCollector.isCollecting = false;
+                return;
+            }
+
+            ModCollector.reset();
+            UI.setStatus('', 'info');
+            await ModCollector.initialize();
+
+            if (ModCollector.total >= ListRules.largeList &&
+                !window.confirm(`This list has ${ModCollector.total.toLocaleString()} mods. ` +
+                    'Reading all pages takes a few minutes. Generate commands for all of them?')) {
+                return;
+            }
 
             ModCollector.isCollecting = true;
+            button.textContent = 'Cancel';
             UI.showProgress();
 
-            await ModCollector.initialize();
-            await PageProcessor.processAllPages();
+            let error = null;
+            try {
+                await PageProcessor.processAllPages();
+            } catch (e) {
+                error = e;
+            }
 
+            const cancelled = !ModCollector.isCollecting && !error;
             ModCollector.isCollecting = false;
+            button.textContent = 'Collect All Pages & Generate Commands';
             UI.hideProgress();
 
-            if (ModCollector.modIds.size > 0) {
+            if (error) {
+                UI.setStatus(`${error.message} No commands were generated, so that no mods are left out ` +
+                    'unnoticed. Please try again in a few minutes.', 'error');
+            } else if (cancelled) {
+                UI.setStatus('Cancelled - no commands were generated.', 'info');
+            } else if (ModCollector.modIds.size === 0) {
+                UI.setStatus('No mods were found on this page. Open a list with mods in it: your ' +
+                    'subscribed items, or the Workshop items of an author.', 'error');
+            } else {
+                UI.setStatus(`Found ${ModCollector.modIds.size} mods, generating commands...`, 'info');
                 await CommandGenerator.generateAndShowCommands([...ModCollector.modIds]);
             }
+        },
+
+        // Messages beside the button - visible before the result window exists
+        setStatus(message, type) {
+            const status = document.querySelector('.sk-status');
+            if (!status) return;
+            status.textContent = message;
+            status.className = message ? `sk-status sk-message sk-${type}` : 'sk-status';
         },
 
         updateProgress(current, total) {
@@ -245,6 +312,10 @@
                     const progressContainer = document.createElement('div');
                     progressContainer.appendChild(this.createProgressBar());
 
+                    const status = document.createElement('div');
+                    status.className = 'sk-status';
+
+                    container.insertBefore(status, container.firstChild);
                     container.insertBefore(this.createCollectButton(), container.firstChild);
                     container.insertBefore(progressContainer, container.firstChild);
                 }
@@ -266,28 +337,18 @@ const PageProcessor = {
         }
     },
 
+    // Throws when Steam refuses a page: half a list must not pass for a whole one
     async fetchAndProcessPage(page) {
         const currentUrl = new URL(window.location.href);
-        currentUrl.searchParams.delete('p');
-        currentUrl.searchParams.append('p', page.toString());
+        currentUrl.searchParams.set('numperpage', String(ListRules.perPage));
+        currentUrl.searchParams.set('p', page.toString());
 
-        try {
-            const response = await fetch(currentUrl.toString());
-            const text = await response.text();
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(text, 'text/html');
-
-            const subscriptions = doc.querySelectorAll('.workshopItemSubscription');
-
-            subscriptions.forEach(sub => {
-                const idMatch = sub.id.match(/Subscription(\d+)/);
-                if (idMatch) {
-                    ModCollector.modIds.add(idMatch[1]);
-                }
-            });
-        } catch (error) {
-            console.error(`Error fetching page ${page}:`, error);
+        const response = await fetch(currentUrl.toString(), { credentials: 'same-origin' });
+        if (!response.ok) {
+            throw new Error(`Steam answered page ${page} with status ${response.status}.`);
         }
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        ListRules.parseIds(doc).forEach(id => ModCollector.modIds.add(id));
     }
 };
 
@@ -320,11 +381,6 @@ const PageProcessor = {
         },
 
         async generateAndShowCommands(modIds) {
-            if (!ModCollector.appId) {
-                this.showMessage('No game ID found. Please make sure you are viewing items for a specific game.', 'error');
-                return;
-            }
-
             try {
                 const response = await new Promise((resolve, reject) => {
                     GM_xmlhttpRequest({
@@ -333,7 +389,7 @@ const PageProcessor = {
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
                         },
-                        data: `modIds=${encodeURIComponent(JSON.stringify(modIds))}&appId=${encodeURIComponent(ModCollector.appId)}`,
+                        data: `modIds=${encodeURIComponent(JSON.stringify(modIds))}&appId=${encodeURIComponent(ModCollector.appId || '')}`,
                         onload: resolve,
                         onerror: reject
                     });
@@ -341,16 +397,17 @@ const PageProcessor = {
 
                 const result = JSON.parse(response.responseText);
                 if (result.success) {
-                    this.showCommandsModal(result.downloadCommands);
+                    UI.setStatus('', 'info');
+                    this.showCommandsModal(result.downloadCommands, 'from all pages', result.warning);
                 } else {
                     throw new Error(result.error || 'Failed to generate commands');
                 }
             } catch (error) {
-                this.showMessage(error.message, 'error');
+                UI.setStatus(`Could not generate the commands: ${error.message}`, 'error');
             }
         },
 
-        showCommandsModal(commands) {
+        showCommandsModal(commands, source = 'from collection', warning = '') {
             const modal = document.createElement('div');
             modal.className = 'sk-modal';
             const modCount = commands.split('\n').filter(line => line.startsWith('workshop_download_item')).length;
@@ -360,8 +417,9 @@ const PageProcessor = {
                     <h2>SteamCMD Download Commands</h2>
                     <div id="sk-message"></div>
                     <div class="sk-info-message">
-                        Successfully processed ${modCount} mods ${ModCollector.isCollecting ? 'from all pages' : 'from collection'}
+                        Successfully processed ${modCount} mods ${source}
                     </div>
+                    ${warning ? '<div class="sk-message sk-error sk-warning"></div>' : ''}
                     <textarea class="sk-commands" readonly>${commands}</textarea>
                     <div class="button-group">
                         <button id="downloadBtn" class="sk-download-button">Download Commands</button>
@@ -370,6 +428,7 @@ const PageProcessor = {
                 </div>
             `;
 
+            if (warning) modal.querySelector('.sk-warning').textContent = warning;
             document.body.appendChild(modal);
             modal.style.display = 'block';
 

@@ -12,15 +12,27 @@ now 2027-01-06) and ends by itself.
 
 ## Browser script
 
-To clarify - the browser script, same pattern as the bug fixed in the app with
-beta.13. Vijabei remembers it setting 30 by itself; the code, live and here, does
-not. Check on Steam with "Per page: 10" before changing anything:
+**1.6.0 on branch `fix/profile-lists`, not yet on `main`** (2026-12-25). The
+script follows the same rules as the Workshop Manager now - written down in
+[steam-list-pages.md](steam-list-pages.md):
 
-- [ ] `downloads/collection-downloader.user.js` counts pages for 30 entries but
-      fetches them with the size chosen on Steam. Against a copy of a 183-item
-      list it collects 70 at 10 per page, 140 at 20, 183 at 30. Fix: fetch every
-      page with `numperpage=30`, as the app does; raise `@version` and the
-      number on `pages/download-tools.php`.
+- Author pages and favourites work (it found nothing there and said nothing -
+  reported for the author in the app's issue #13); every page is fetched with
+  `numperpage=30` (it collected 90 of 287 on an author page, 9 per page, and
+  70 of 183 subscriptions at 10 per page); a refused page and "nothing found"
+  show a message beside the button; from 500 mods it asks first; a second
+  click cancels.
+- `generate.php` asks Steam for each listed mod's game, as for collections, so
+  an author's list across several games gives correct commands; the script
+  needs no game filter any more. Older scripts keep working (their app id
+  only fills in).
+- Checked 2026-12-25 in Chromium on the live pages, against `generate.php` run
+  locally: 287 of 287 (four games), 283 of 283 with `appid=4000`, the empty
+  game with a message, the favourites question declined and a cancel. Not
+  checked: a real subscription list signed in - Vijabei, once, with Tampermonkey.
+- From the merge on, the app's daily check (`workshop-canary.yml`, job
+  "lists") reads the author list with this script from `main` as well. Until
+  then that job fails against the old script - merge this first.
 
 ## From the access log of 18 to 25 December
 

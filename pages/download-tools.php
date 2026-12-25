@@ -70,8 +70,8 @@ include '../includes/header.php';
 <!-- TamperMonkey Section -->
 <div class="card">
     <h2>TamperMonkey Script</h2>
-    <p class="mb-6">Adds a command-generation button directly on Steam Workshop pages - for collections and for your personal subscription list.</p>
-    <p class="mb-6">Ideal if you are on <strong>Linux or macOS</strong>, or prefer working in your browser instead of installing the Workshop Manager app. Version 1.5.0 works with every Steam interface language and updates itself automatically from this site.</p>
+    <p class="mb-6">Adds a command-generation button directly on Steam Workshop pages - for collections, your personal subscription list and all mods of an author.</p>
+    <p class="mb-6">Ideal if you are on <strong>Linux or macOS</strong>, or prefer working in your browser instead of installing the Workshop Manager app. Version 1.6.0 works with every Steam interface language and updates itself automatically from this site.</p>
     
     <div class="tampermonkey-actions flex flex-col items-center gap-4">
         <!-- Direct Install Button -->
