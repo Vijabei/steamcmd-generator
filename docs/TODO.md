@@ -31,8 +31,10 @@ script follows the same rules as the Workshop Manager now - written down in
   only fills in).
 - Checked 2026-12-25 in Chromium on the live pages, against `generate.php` run
   locally: 287 of 287 (four games), 283 of 283 with `appid=4000`, the empty
-  game with a message, the favourites question declined and a cancel. Not
-  checked: a real subscription list signed in - Vijabei, once, with Tampermonkey.
+  game with a message, the favourites question declined and a cancel.
+  Confirmed by Vijabei on 2026-12-26 in his own browser with Tampermonkey:
+  the author list from #13 gives its commands. Still open: a real
+  subscription list signed in.
 - The app's daily check (`workshop-canary.yml`, job "lists") reads the author
   list with this script from `main`: run by hand on the app's `beta` after the
   deploy, 283 of 283 for both collectors. It runs daily once the app's 1.4.1
