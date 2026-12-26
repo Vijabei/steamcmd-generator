@@ -92,6 +92,9 @@ class WorkshopCollectionProcessor {
     private const API_FILE_DETAILS = 'https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/';
     private const MAX_COLLECTION_DEPTH = 5;
     private const DETAILS_BATCH_SIZE = 100;
+    // An author's favourites can run into thousands; 10,000 is about a
+    // minute of detail requests
+    private const MAX_LIST_ITEMS = 10000;
 
     private $logFile;
     private $userAgent = 'Mozilla/5.0 (compatible; Workshop Collection Helper/3.0; +https://softknight.de)';
@@ -146,6 +149,71 @@ class WorkshopCollectionProcessor {
                 $response['warning'] = $result['warning'];
             }
 
+            return $response;
+
+        } catch (Exception $e) {
+            return [
+                'success' => false,
+                'error' => $e->getMessage()
+            ];
+        }
+    }
+
+    /**
+     * Commands for a plain list of mod ids, as the browser script collects
+     * them from a profile's lists (subscriptions, an author's items,
+     * favourites). Each mod's game is asked from Steam, as for collections:
+     * an author's list can span several games. The app id the script sends
+     * - the game filter of the page, if any - only fills in for mods Steam
+     * does not resolve.
+     *
+     * @return array{success: bool, downloadCommands?: string, warning?: string, error?: string}
+     */
+    public function processModList($modIds, $fallbackAppId) {
+        try {
+            if (!is_array($modIds)) {
+                throw new Exception('Invalid mod list');
+            }
+
+            $ids = [];
+            foreach ($modIds as $modId) {
+                $modId = (string)$modId;
+                if (ctype_digit($modId) && $modId !== '0' && !in_array($modId, $ids, true)) {
+                    $ids[] = $modId;
+                }
+            }
+            if (empty($ids)) {
+                throw new Exception('No valid mod IDs found');
+            }
+            if (count($ids) > self::MAX_LIST_ITEMS) {
+                throw new Exception('The list has more than ' . self::MAX_LIST_ITEMS . ' mods. Please filter it to one game on Steam first.');
+            }
+
+            $fallback = (is_string($fallbackAppId) && ctype_digit($fallbackAppId)) ? (int)$fallbackAppId : 0;
+            $details = $this->fetchFileDetails($ids);
+
+            $commands = [];
+            $skipped = 0;
+            foreach ($ids as $id) {
+                $appId = $details[$id] ?? $fallback;
+                if ($appId > 0) {
+                    $commands[] = sprintf('workshop_download_item %d %s', $appId, $id);
+                } else {
+                    $skipped++;
+                }
+            }
+
+            if (empty($commands)) {
+                throw new Exception('None of the mods could be resolved on Steam');
+            }
+
+            $response = [
+                'success' => true,
+                'downloadCommands' => formatCommandScript($commands)
+            ];
+            if ($skipped > 0) {
+                $response['warning'] = "Note: {$skipped} item(s) could not be resolved and were skipped.";
+            }
             return $response;
 
         } catch (Exception $e) {
@@ -387,29 +455,6 @@ function formatCommandScript(array $commands) {
     return implode("\n", array_merge($header, $commands, ["quit"]));
 }
 
-/**
- * Generates commands from a plain list of mod ids and a single app id
- * (used by the Tampermonkey script for subscription pages).
- */
-function generateCommandsFromModList($modIds, $appId) {
-    if (!is_array($modIds) || !is_numeric($appId) || (int)$appId <= 0) {
-        throw new Exception('Invalid mod list or app id');
-    }
-
-    $commands = [];
-    foreach ($modIds as $modId) {
-        if (is_numeric($modId) && $modId > 0) {
-            $commands[] = sprintf('workshop_download_item %d %d', $appId, $modId);
-        }
-    }
-
-    if (empty($commands)) {
-        throw new Exception('No valid mod IDs found');
-    }
-
-    return formatCommandScript($commands);
-}
-
 // Error reporting only in development
 if (defined('DEVELOPMENT_MODE') && DEVELOPMENT_MODE) {
     error_reporting(E_ALL);
@@ -424,22 +469,13 @@ header('Content-Type: application/json');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 
-if (isset($_POST['modIds']) && isset($_POST['appId'])) {
-    // Mod id list from the Tampermonkey script
-    try {
-        // PHP turns "modIds[]=..." into an array; that is not a JSON list
-        $modIds = is_string($_POST['modIds']) ? json_decode($_POST['modIds']) : null;
-        $commands = generateCommandsFromModList($modIds, $_POST['appId']);
-        echo json_encode([
-            'success' => true,
-            'downloadCommands' => $commands
-        ]);
-    } catch (Exception $e) {
-        echo json_encode([
-            'success' => false,
-            'error' => $e->getMessage()
-        ]);
-    }
+if (isset($_POST['modIds'])) {
+    // Mod id list from the Tampermonkey script; older versions of the
+    // script always send an app id, newer ones only with a game filter
+    // PHP turns "modIds[]=..." into an array; that is not a JSON list
+    $modIds = is_string($_POST['modIds']) ? json_decode($_POST['modIds']) : null;
+    $processor = new WorkshopCollectionProcessor();
+    echo json_encode($processor->processModList($modIds, $_POST['appId'] ?? ''));
 } else {
     // Collection URL from the website form
     $processor = new WorkshopCollectionProcessor();
