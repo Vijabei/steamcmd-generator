@@ -12,7 +12,10 @@ now 2027-01-06) and ends by itself.
 
 ## Browser script
 
-**1.6.0 on branch `fix/profile-lists`, not yet on `main`** (2026-12-25). The
+**1.6.0 live since 2026-12-26** (merged from `fix/profile-lists`; deploy
+checked: the live script says 1.6.0, the download page names author lists, and
+the live `generate.php` resolved a list of two mods from two games with no app
+id sent). The
 script follows the same rules as the Workshop Manager now - written down in
 [steam-list-pages.md](steam-list-pages.md):
 
@@ -30,9 +33,10 @@ script follows the same rules as the Workshop Manager now - written down in
   locally: 287 of 287 (four games), 283 of 283 with `appid=4000`, the empty
   game with a message, the favourites question declined and a cancel. Not
   checked: a real subscription list signed in - Vijabei, once, with Tampermonkey.
-- From the merge on, the app's daily check (`workshop-canary.yml`, job
-  "lists") reads the author list with this script from `main` as well. Until
-  then that job fails against the old script - merge this first.
+- The app's daily check (`workshop-canary.yml`, job "lists") reads the author
+  list with this script from `main`: run by hand on the app's `beta` after the
+  deploy, 283 of 283 for both collectors. It runs daily once the app's 1.4.1
+  is on its `main` (planned for the new year).
 
 ## From the access log of 18 to 25 December
 
