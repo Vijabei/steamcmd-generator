@@ -50,11 +50,14 @@ more. What was checked is under "Verified". Still open:
 - [ ] A real download with an account that owns the game: the script asks for
       the password, then the Steam Guard code, then loads an Arma 3 or DayZ mod.
       Only possible with a real account, so by Vijabei.
-- [ ] `force_install_dir ./` is refused when the script runs in SteamCMD's own
-      folder, which is what the guide tells people to do: "Please set the game
-      install path to something other than the Steam install folder". Seen
-      2026-12-30 on Linux, older than this change. Not checked: whether the
-      downloads then simply land in SteamCMD's folder, as the guide says.
+- `force_install_dir ./` is refused when the script runs in SteamCMD's own
+  folder ("Please set the game install path to something other than the Steam
+  install folder"), but the downloads work. On Linux the mod lands in
+  `~/Steam/steamapps/workshop/content` (tried 2026-12-30), on Windows in
+  SteamCMD's folder, where the Workshop Manager picks it up with the same line.
+  The FAQ says so now. The line stays: the app writes the same one.
+- The browser script does not show `warning` for a collection, only for lists:
+  mods that were skipped go unmentioned there. Older than this change.
 - The browser script and `modIds` stay anonymous; the account is only on the
   website's form.
 
@@ -74,6 +77,10 @@ documentation, and take nothing over from there.
   configuration, shown for the games found in the list. Start with three to
   five games, each with its official source and the date it was checked. Costs
   upkeep.
+  **Not on its own:** the app's `beta` collects ideas per game in
+  `docs/ideas/per-game-features.md` (layouts as shared data, B5; lines for a
+  server's configuration, D3; games that need the account, A4). One set of game
+  facts for both, so settle its format there first.
 
 ## From the access log of 18 to 25 December
 
@@ -153,6 +160,14 @@ Run locally against the live Steam API, not deployed yet.
   file, can be changed or removed afterwards, an e-mail address is refused, and
   the name was in none of the requests to the site. No sideways scrolling at
   375 pixels.
+- The real browser script 1.6.0 (unchanged) on live Steam pages, its requests
+  sent to the old and the new `generate.php`: an author list of 283 mods and a
+  collection give the same script. A collection address with more than the id
+  (`&searchtext=...`, as after a search on Steam) was refused before and works now.
+- Workshop Manager, read against its `beta` of 2026-12-26 (0a12b54): it does not
+  call this site. Its import reads only the `workshop_download_item` lines, so
+  scripts with an account name import as before and the app uses its own
+  account setting. The rule for account names is the same in both.
 - SteamCMD on Linux, with an invented account name: with
   `@NoPromptForPassword 0` a script run by `+runscript` does ask for the password.
 
