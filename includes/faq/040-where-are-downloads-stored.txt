@@ -1,8 +1,8 @@
 Where are the downloaded mods stored?
-<p>When you run the commands manually, SteamCMD downloads workshop content to its own folder:</p>
+<p>When you run the commands manually, SteamCMD names the folder of each mod when it is done ("Downloaded item ... to ..."). Usually that is:</p>
 <ul>
-    <li>Windows: <code>steamapps\workshop\content\[gameid]</code></li>
-    <li>Linux: <code>steamapps/workshop/content/[gameid]</code></li>
+    <li>Windows, inside the SteamCMD folder: <code>steamapps\workshop\content\[gameid]</code></li>
+    <li>Linux, in your home folder: <code>~/Steam/steamapps/workshop/content/[gameid]</code></li>
 </ul>
 <br>
 <p>Each mod gets its own folder named after its Workshop ID. From there you copy the mods into your game's mod folder - the location differs from game to game.</p>
