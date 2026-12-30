@@ -1,0 +1,3 @@
+Why does Windows say "Windows protected your PC" when I start the Workshop Manager?
+<p>The app is not code-signed yet. On the first start, Windows SmartScreen may therefore show this message with <i>Unknown publisher</i>. Click <b>More info</b>, then <b>Run anyway</b>. Windows remembers the choice for that file.</p>
+<p>The message only means that the file carries no publisher signature, not that something is wrong with it. Every release is built by GitHub Actions from the <a href="https://github.com/Vijabei/SteamWorkshopManager" target="_blank" rel="noopener">public source code</a>, which you can read or build yourself. Please download the app only from the GitHub releases page linked on this site.</p>

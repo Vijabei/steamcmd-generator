@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Component Styles Entry Point
+   Import all component styles in the correct order
+   ========================================================================== */
+
+/* Base Components
+   Core UI elements used throughout the application */
+@import './components/base.css';
+
+/* Navigation Components
+   All navigation-related styles */
+@import './components/navigation.css';
+
+/* Alert Components
+   Warning banner, progress and status indicators */
+@import './components/alerts.css';
+
+/* Guide Components
+   Specific components for the guide section */
+@import './components/guide.css';
+
+/* ==========================================================================
+   Note on Organization:
+   
+   1. base.css contains fundamental UI components that other components might build upon
+   2. navigation.css includes all navigation-related components
+   3. alerts.css contains the warning banner and status indicators
+   4. guide.css has specialized components specific to the guide section
+   
+   This order ensures proper cascading and override behavior.
+   ========================================================================== */

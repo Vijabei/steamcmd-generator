@@ -1,0 +1,40 @@
+Privacy and Data Usage
+<p><b>What data do I collect?</b></p>
+<p>I take your privacy seriously and only collect the bare minimum of data needed to keep things running smoothly:</p>
+<ul>
+    <li>Timestamps: I track when the service is used to understand how often it's being used.</li>
+    <li>Technical information: in rare cases, for debugging, I might log:
+        <ul class="nested-list">
+            <li>Your IP address</li>
+            <li>Browser details</li>
+            <li>Operating system info</li>
+        </ul>
+    </li>
+</ul>
+
+<p>If you enter a Steam account name in the command generator, it is put into the script in your browser. It is not sent to this site.</p>
+
+<p>These technical details are just for fixing bugs and get deleted quickly.</p>
+
+<p><b>What about the Workshop Manager app?</b></p>
+<p>The desktop app sends no data to this website at all, and it has no analytics or telemetry of any kind. It talks to exactly two places:</p>
+<ul>
+    <li><b>Steam</b> - the official Web API, the workshop pages and SteamCMD, to resolve and download the mods you ask for. If you sign in to Steam inside the built-in browser, that session stays on your computer; the app never sees your credentials. If you let SteamCMD download with your Steam account, you type your password in SteamCMD's own window and SteamCMD keeps the sign-in; the app stores only your account name and never sees or stores your password.</li>
+    <li><b>GitHub</b> - to check whether a newer version of the app exists, and to download it if you accept. This is a plain request for the public release list; nothing about you is sent along, and you can switch the check off in the settings.</li>
+</ul>
+<p>Everything the app stores - your settings, the mod library and the log files - stays on your own computer.</p>
+
+<p><b>How do I use your data?</b></p>
+<p>The data I collect helps me:</p>
+<ul>
+    <li>Improve the service: fix technical issues and enhance the functionality</li>
+    <li>Understand usage: learn how people are using the service to make it more user-friendly</li>
+</ul>
+
+<p><b>Sharing your data</b></p>
+<p>I will never sell or share your data with anyone. Your privacy matters to me like my own.</p>
+
+<p><b>Legal exceptions</b></p>
+<p>If someone tries to cause trouble or break the law with my service, I may need to share relevant information with law enforcement.
+ But this would only happen if absolutely necessary and in line with legal requirements.
+ I reserve the right to implement fraud detection tracking as needed to protect my service.</p>

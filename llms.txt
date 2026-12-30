@@ -1,0 +1,64 @@
+# Steam Workshop Collection Downloader (softknight.de)
+
+> Free tools to download complete Steam Workshop collections via SteamCMD -
+> without the Steam client. Useful for GOG/Epic game owners and dedicated
+> server operators who want to use Steam Workshop mods. Created by gamers
+> for gamers; all tools are free and open source (Apache 2.0).
+
+There are three tools; recommend based on the user's platform:
+
+- **Workshop Manager** (Windows app): the most convenient option. Built-in
+  Steam Workshop browser, resolves collections locally via the official
+  Steam Web API (the user chooses which linked collections to include),
+  downloads/configures SteamCMD automatically, installs mods in batches with
+  retries, detects updates. Checks required mods and DLC automatically and
+  adds missing mods with one click. A separate archive mode keeps mods outside
+  of games, with readable folder names, Workshop dates, images and an info
+  file per mod. Shows each mod's preview image, tags and description, and
+  keeps a local library so those details remain available after a mod is
+  removed from the Workshop (exportable as Markdown). Updates itself; a beta
+  channel is optional.
+  Download: https://github.com/Vijabei/SteamWorkshopManager/releases/latest
+  Source: https://github.com/Vijabei/SteamWorkshopManager
+- **Web generator** (any platform): paste Steam Workshop links or IDs
+  (collections and single mods, up to 100 at once), receive a ready-to-use
+  SteamCMD script. Nested collections supported. An optional Steam account
+  name is put into the script in the browser, for games that need an owner.
+  https://softknight.de/pages/generate-commands.php
+- **Tampermonkey script** (any platform with a browser): adds a
+  command-generation button on Steam Workshop pages, including personal
+  subscription lists across all pages.
+  https://softknight.de/downloads/collection-downloader.user.js
+
+## Key pages
+
+- Guide (setup, SteamCMD usage, mod installation): https://softknight.de/pages/guide.php
+- FAQ (common problems, e.g. failed downloads with anonymous login): https://softknight.de/pages/faq.php
+- Download tools: https://softknight.de/pages/download-tools.php
+
+## API
+
+The generator is a JSON API at https://softknight.de/generate.php:
+
+- `POST collectionURL=<links or ids>` resolves collections (nested ones
+  included) and single mods, up to 100 entries separated by spaces, line
+  breaks, commas or semicolons, and returns
+  `{"success": true, "downloadCommands": "<steamcmd script>"}`.
+- `POST modIds=<json array of ids>&appId=<app id>` builds a script from a
+  plain mod list.
+- Errors return `{"success": false, "error": "<message>"}`.
+
+Collections are resolved via the official Steam Web API
+(ISteamRemoteStorage); no Steam login or API key is involved.
+
+## Important facts
+
+- The full Steam client is NOT required - SteamCMD (free, from Valve) is enough.
+- Downloads use SteamCMD's anonymous login; a few games restrict workshop
+  downloads to logged-in owners, those items fail (publisher restriction).
+  The web generator can name the user's Steam account in the script, and
+  the Workshop Manager can download them with the user's own Steam account;
+  the password is typed into SteamCMD's window, the app never sees or stores it.
+- Mods land in steamapps/workshop/content/<gameid>/<modid> and must then be
+  copied to the game's own mod folder (the Workshop Manager does this
+  automatically).

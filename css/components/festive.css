@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Festive banner
+   Christmas dress for the announcement banner. Only loaded up to the day
+   given as 'festive_until' in includes/content/release.php.
+
+   The colours are fixed on purpose: white on dark red reads the same in the
+   light, dark and Steam theme.
+   ========================================================================== */
+
+.warning.festive {
+    position: relative;
+    background-color: #8f1620;
+    border-left: 0;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    color: #fff;
+}
+
+.warning.festive a {
+    color: #ffe08a;
+}
+
+.festive .warning-header {
+    flex-wrap: nowrap;
+    gap: var(--spacing-md);
+}
+
+/* Keeps the title next to the gift and the button on the right */
+.festive .warning-header strong {
+    flex: 1;
+}
+
+.festive-gift {
+    flex: none;
+    width: 64px;
+    height: 64px;
+}
+
+/* The hat sits on the top left corner of the banner */
+.festive-hat {
+    position: absolute;
+    top: -30px;
+    left: -16px;
+    width: 66px;
+    height: 55px;
+    transform: rotate(-16deg);
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .festive-gift {
+        width: 48px;
+        height: 48px;
+    }
+
+    .festive-hat {
+        top: -25px;
+        left: -11px;
+        width: 50px;
+        height: 42px;
+    }
+}

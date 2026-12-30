@@ -1,35 +1,127 @@
-name: Deploy to Test Server
-   
+name: Deploy website
+
+# Pushing to main publishes the site.
+#
+# "Run workflow" lets you do a dry run first: it reports every file it would
+# upload or delete without touching the server. Worth doing after any change
+# to the exclude list below.
 on:
   push:
     branches:
-      - staging
+      - main
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report what would change, do not upload anything'
+        type: boolean
+        default: true
 
 jobs:
-  web-deploy:
+  deploy:
     name: Deploy
     runs-on: ubuntu-latest
-    steps:
-    - name: Get Code
-      uses: actions/checkout@v2
 
-    - name: FTP Deploy
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-      with:
-        server: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-        local-dir: ./src/     # Content of src/ will be copied to the server
-        server-dir: /www/vijabei/test/  # Insert your FTP path here
-        dangerous-clean-slate: false
-        exclude: |
-          **/downloads/**
-          **/feedback/**
-          **/legacy/**
-          **/logs/**
-          **/*.log
-          **/clickcounter-*.txt
-          **/collection_logs.txt
-          **/user_interactions.log
-          google*.html
-          **/*.zip
+    steps:
+      - name: Get the source
+        uses: actions/checkout@v4
+        with:
+          # The sitemap takes its dates from the history
+          fetch-depth: 0
+
+      # The target directory is a repository variable rather than a value in
+      # this file: the repository is public, and the path should not be part
+      # of it. No default on purpose - deploying to a guessed directory is
+      # worse than not deploying at all.
+      - name: Check the configuration
+        id: config
+        run: |
+          dir="${{ vars.FTP_SERVER_DIR }}"
+          if [ -z "$dir" ]; then
+            echo "::error::Repository variable FTP_SERVER_DIR is not set."
+            echo "Set it under Settings > Secrets and variables > Actions > Variables"
+            echo "to the directory the website lives in, for example /www/example/html/"
+            exit 1
+          fi
+
+          # The action rejects a directory without a trailing slash, which is
+          # easy to forget when entering the variable.
+          case "$dir" in */) ;; *) dir="$dir/" ;; esac
+
+          echo "dir=$dir" >> $GITHUB_OUTPUT
+          echo "Target directory: $dir"
+          echo "Protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}"
+
+      - name: Build the sitemap
+        run: |
+          .github/scripts/build-sitemap.sh "${{ vars.SITE_URL || 'https://softknight.de' }}" > sitemap.xml
+          cat sitemap.xml
+
+      - name: Deploy over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+
+          # Plain "ftp" sends the password in the clear. Override the
+          # FTP_PROTOCOL variable only if the host cannot do FTPS.
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+
+          local-dir: ./
+          server-dir: ${{ steps.config.outputs.dir }}
+          dry-run: ${{ inputs.dry_run || false }}
+
+          # Never wipe the target directory. The action tracks what it
+          # uploaded and removes only files it placed there itself.
+          dangerous-clean-slate: false
+
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+
+            # Repository furniture, not part of the website
+            README.md
+            *.sample.*
+            **/*.sample.php
+
+            # The setup wizard reports the PHP version, the available
+            # extensions and the state of the directories. That is useful
+            # while installing and needless exposure afterwards, so it is
+            # not published. Upload it by hand if the server ever needs
+            # diagnosing; it stays in the repository for fresh installs.
+            setup-check.php
+
+            # Working notes, not website content. The .htaccess is published
+            # so that a copy uploaded earlier is no longer served: the action
+            # leaves excluded files on the server alone.
+            **/docs/*
+            !**/docs/.htaccess
+
+            # Written on the server, must never be uploaded or removed
+            **/logs/*
+            !**/logs/.htaccess
+            **/cache/*
+            !**/cache/.htaccess
+            **/*.log
+
+            # Belongs to the deployment, not to the repository. These are not
+            # in git anyway; listing them keeps the action from ever touching
+            # the copies that live on the server.
+            **/config.php
+            robots.txt
+            google*.html
+
+            # The app zip comes from the SteamWorkshopManager releases
+            **/downloads/*.zip
+
+      - name: Summary
+        if: success()
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "### Dry run finished" >> $GITHUB_STEP_SUMMARY
+            echo "Nothing was changed on the server. Check the log above for what would happen." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "### Website deployed" >> $GITHUB_STEP_SUMMARY
+            echo "Target: \`${{ steps.config.outputs.dir }}\`" >> $GITHUB_STEP_SUMMARY
+          fi
