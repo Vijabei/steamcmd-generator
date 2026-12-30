@@ -36,6 +36,14 @@
                         <li>Run: <code>steamcmd +runscript workshop_downloads.txt</code></li>
                     </ol>
 
+                    <div class="notice-box info">
+                        <h4>Games that need your Steam account</h4>
+                        <p>Some games, for example Arma 3 and DayZ, give their mods only to accounts that own the game.
+                        Enter your Steam account name in the <a href="generate-commands.php">generator</a>: the script then contains
+                        <code>login your_name</code> and <code>@NoPromptForPassword 0</code>, and SteamCMD asks for your password
+                        (and Steam Guard code) in its own window. Never write your password into the script.</p>
+                    </div>
+
                     <div class="notice-box">
                         <h4>Progress Tracking</h4>
                         <p>SteamCMD will show download progress for each mod in your collection.
@@ -49,7 +57,7 @@
                 <div class="card sub-card">
                     <h3>Included Script Features</h3>
                     <ul>
-                        <li>✅ Automatic anonymous login</li>
+                        <li>✅ Automatic anonymous login, or your Steam account if you enter its name</li>
                         <li>✅ Continues if single downloads fail</li>
                         <li>✅ Download verification included</li>
                         <li>✅ No manual commands needed</li>

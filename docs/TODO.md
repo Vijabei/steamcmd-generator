@@ -1,6 +1,6 @@
 # Open work
 
-Last reviewed 2026-12-25, after 1.4.0 went live.
+Last reviewed 2026-12-30.
 
 ## Releasing
 
@@ -39,6 +39,39 @@ script follows the same rules as the Workshop Manager now - written down in
   list with this script from `main`: run by hand on the app's `beta` after the
   deploy, 283 of 283 for both collectors. It runs daily once the app's 1.4.1
   is on its `main` (planned for the new year).
+
+## Generator: several links and the Steam account (2026-12-30)
+
+On `claude/zen-allen-rctajg`, not merged, not live. What was checked is under
+"Verified". Still open:
+
+- [ ] A real download with an account that owns the game: the script asks for
+      the password, then the Steam Guard code, then loads an Arma 3 or DayZ mod.
+      Only possible with a real account, so by Vijabei.
+- [ ] `force_install_dir ./` is refused when the script runs in SteamCMD's own
+      folder, which is what the guide tells people to do: "Please set the game
+      install path to something other than the Steam install folder". Seen
+      2026-12-30 on Linux, older than this change. Not checked: whether the
+      downloads then simply land in SteamCMD's folder, as the guide says.
+- The browser script and `modIds` stay anonymous; the account is only on the
+  website's form.
+
+## Ideas for the generator, not decided
+
+Noted 2026-12-30 after a look at a similar public tool. Only the ideas: write
+code, texts and game facts ourselves, from our own code and the official
+documentation, and take nothing over from there.
+
+- **A script that starts by itself** (`.bat` for Windows, `.sh` for Linux):
+  fetches SteamCMD from Valve if it is missing, downloads, tries failed mods
+  again and names the ones still missing. Most useful on Linux, where the
+  Workshop Manager does not run. The plain command list stays, the Workshop
+  Manager imports it. To settle first: Windows warns about downloaded scripts,
+  and the aim is that people can work safely without downloading anything.
+- **Notes per game:** where the mods go and what belongs in the server's
+  configuration, shown for the games found in the list. Start with three to
+  five games, each with its official source and the date it was checked. Costs
+  upkeep.
 
 ## From the access log of 18 to 25 December
 
@@ -104,6 +137,22 @@ place. Not before the certificate exists - saying it earlier would be untrue.
 ---
 
 # Verified
+
+## Generator: several links and the Steam account (2026-12-30)
+
+Run locally against the live Steam API, not deployed yet.
+
+- Five single links (nested collections of 265, 390 and 1330 mods, a small one,
+  a single mod) give the same commands in the same order as before.
+- Links, plain ids and collections mixed; duplicates and overlapping collections
+  once; wrong entries skipped and named; foreign hosts, more than 100 entries,
+  arrays and broken text refused with a message. `modIds` still works.
+- In Chromium: the account name appears in the script and in the downloaded
+  file, can be changed or removed afterwards, an e-mail address is refused, and
+  the name was in none of the requests to the site. No sideways scrolling at
+  375 pixels.
+- SteamCMD on Linux, with an invented account name: with
+  `@NoPromptForPassword 0` a script run by `+runscript` does ask for the password.
 
 ## The guide's old address (2026-12-25)
 

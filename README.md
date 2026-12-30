@@ -12,8 +12,9 @@ It is the companion to two other tools:
 
 ## Features
 
-- 🔗 Paste a collection URL, get a complete SteamCMD script (nested collections included)
+- 🔗 Paste links or IDs - collections and single mods, up to 100 at once - and get a complete SteamCMD script (nested collections included)
 - 🌐 Collections are resolved via the official Steam Web API - no scraping, no API key
+- 🔑 Optional Steam account name for games that need an owner; it is added in the browser and never sent to the server
 - 👤 Works together with the Tampermonkey script for personal subscription lists
 - 📚 Guide and FAQ for the whole workflow (SteamCMD, mod installation, the app)
 - 🎨 Themes: Light, Dark and a Steam-inspired look - adding your own skin is a single CSS file (see `css/themes/`)
@@ -53,6 +54,8 @@ Content-Type: application/x-www-form-urlencoded
 
 collectionURL=https://steamcommunity.com/sharedfiles/filedetails/?id=123456789
 ```
+
+`collectionURL` takes up to 100 links or plain Workshop IDs, separated by spaces, line breaks, commas or semicolons. Collections and single mods can be mixed; entries that are neither are skipped and named in `warning`.
 
 **Build a script from a plain mod list** (used for subscription pages):
 

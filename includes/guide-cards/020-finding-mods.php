@@ -27,7 +27,7 @@
                     <p>Once you've found a collection you want to use:</p>
                 
                     <ol>
-                        <li>Copy the collection's URL from your browser</li>
+                        <li>Copy the collection's URL from your browser - the generator also takes several links at once, and single mods</li>
                         <li>Paste it into the Workshop Mod Manager or the BatchFile Generator (website or TamperMonkey script)</li>
                         <li>Follow the SteamCMD instructions to download your mods</li>
                     </ol>

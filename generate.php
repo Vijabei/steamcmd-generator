@@ -95,8 +95,12 @@ class WorkshopCollectionProcessor {
     // An author's favourites can run into thousands; 10,000 is about a
     // minute of detail requests
     private const MAX_LIST_ITEMS = 10000;
+    // Links and ids in one go on the website; a collection counts as one
+    private const MAX_ENTRIES = 100;
 
     private $logFile;
+    // Contents of the collections asked so far, by id
+    private $collections = [];
     private $userAgent = 'Mozilla/5.0 (compatible; Workshop Collection Helper/3.0; +https://softknight.de)';
 
     public function __construct() {
@@ -113,11 +117,11 @@ class WorkshopCollectionProcessor {
         }
     }
 
-    private function logAccess($url) {
+    private function logAccess($ids) {
         $logEntry = sprintf(
-            "[%s] Collection processed: %s (IP: %s, UA: %s)\n",
+            "[%s] Workshop ids processed: %s (IP: %s, UA: %s)\n",
             date('Y-m-d H:i:s'),
-            $url,
+            cleanForLog($ids),
             anonymizeIp($_SERVER['REMOTE_ADDR'] ?? ''),
             cleanForLog($_SERVER['HTTP_USER_AGENT'] ?? 'unknown')
         );
@@ -133,20 +137,29 @@ class WorkshopCollectionProcessor {
                 throw new Exception('Invalid request method');
             }
 
-            $collectionURL = $this->getValidatedURL($_POST["collectionURL"] ?? '');
-            $collectionId = $this->extractWorkshopId($collectionURL);
+            $entries = $this->parseEntries($_POST["collectionURL"] ?? '');
 
-            $result = $this->processCollection($collectionId);
+            $result = $this->processEntries($entries['ids']);
 
-            $this->logAccess($collectionURL);
+            $this->logAccess(implode(',', $entries['ids']));
 
             $response = [
                 'success' => true,
                 'downloadCommands' => formatCommandScript($result['commands'])
             ];
 
+            $warnings = [];
+            if (!empty($entries['invalid'])) {
+                $shown = array_slice($entries['invalid'], 0, 5);
+                $more = count($entries['invalid']) - count($shown);
+                $warnings[] = 'Not recognized and skipped: ' . implode(', ', $shown)
+                    . ($more > 0 ? " and {$more} more" : '') . '.';
+            }
             if (!empty($result['warning'])) {
-                $response['warning'] = $result['warning'];
+                $warnings[] = $result['warning'];
+            }
+            if (!empty($warnings)) {
+                $response['warning'] = implode(' ', $warnings);
             }
 
             return $response;
@@ -224,52 +237,73 @@ class WorkshopCollectionProcessor {
         }
     }
 
-    private function getValidatedURL($url) {
+    /**
+     * Splits the form's text into Workshop ids: links and plain ids, separated
+     * by spaces, line breaks, commas or semicolons. A single link, as the
+     * browser script sends it, is simply a list of one.
+     *
+     * @return array{ids: string[], invalid: string[]}
+     */
+    private function parseEntries($input) {
         // PHP turns "collectionURL[]=..." into an array
-        if (!is_string($url)) {
-            throw new Exception('Invalid URL format');
+        if (!is_string($input) || !preg_match('//u', $input)) {
+            throw new Exception('Invalid input');
         }
 
-        $url = filter_var(trim($url), FILTER_SANITIZE_URL);
-
-        if (!preg_match('~^(?:f|ht)tps?://~i', $url)) {
-            $url = 'https://' . $url;
+        $ids = [];
+        $invalid = [];
+        foreach (preg_split('/[\s\p{Z},;]+/u', $input, -1, PREG_SPLIT_NO_EMPTY) as $entry) {
+            $id = $this->extractWorkshopId($entry);
+            if ($id === null) {
+                $invalid[] = preg_replace('/^(.{57}).{4,}$/us', '$1...', $entry);
+            } elseif (!in_array($id, $ids, true)) {
+                $ids[] = $id;
+                if (count($ids) > self::MAX_ENTRIES) {
+                    throw new Exception('Please enter at most ' . self::MAX_ENTRIES . ' links or IDs at once. Collections count as one.');
+                }
+            }
         }
 
-        if (!filter_var($url, FILTER_VALIDATE_URL)) {
-            throw new Exception('Invalid URL format');
+        if (empty($ids)) {
+            throw new Exception('No Steam Workshop link or ID found. Example: https://steamcommunity.com/sharedfiles/filedetails/?id=123456789');
         }
 
-        $pattern = '#^https://steamcommunity\.com/(?:sharedfiles|workshop)/filedetails/\?id=\d+$#';
-        if (!preg_match($pattern, $url)) {
-            throw new Exception('Invalid Steam Workshop Collection URL format. Example: https://steamcommunity.com/sharedfiles/filedetails/?id=123456789');
-        }
-
-        return $url;
+        return ['ids' => $ids, 'invalid' => $invalid];
     }
 
-    private function extractWorkshopId($url) {
-        if (!preg_match('#[?&]id=(\d+)#', $url, $matches)) {
-            throw new Exception('Could not extract workshop id from URL');
+    /** The id in a Workshop link, or the entry itself if it is an id; null for anything else. */
+    private function extractWorkshopId($entry) {
+        $link = '#^(?:https?://)?(?:www\.)?steamcommunity\.com/(?:sharedfiles|workshop)/filedetails/?\?(?:[^\#]*&)?id=([1-9]\d{0,19})(?:[&\#].*)?$#iD';
+        if (preg_match('/^[1-9]\d{0,19}$/D', $entry)) {
+            return $entry;
         }
-        return $matches[1];
+        return preg_match($link, $entry, $matches) ? $matches[1] : null;
     }
 
     /**
-     * Resolves a collection id to SteamCMD commands. Nested collections
-     * are resolved recursively; a single workshop item (not a collection)
-     * is handled as a one-item download.
+     * Resolves the entered ids to SteamCMD commands. Collections, nested ones
+     * included, are replaced by their mods; anything else is a mod itself.
+     * A mod that turns up more than once is downloaded once.
      *
      * @return array{commands: array, warning: ?string}
      */
-    private function processCollection($collectionId) {
+    private function processEntries(array $entryIds) {
+        $this->loadCollections($entryIds);
+
         $itemIds = [];
         $visited = [];
-        $this->collectItemIds($collectionId, $itemIds, $visited, 0);
+        foreach ($entryIds as $entryId) {
+            if (empty($this->collections[$entryId])) {
+                $itemIds[$entryId] = $entryId;
+            } else {
+                $this->collectItemIds($entryId, $itemIds, $visited, 0);
+            }
+        }
+        // PHP makes numeric keys integers, the values are still strings
+        $itemIds = array_values($itemIds);
 
-        // No children: the id itself may be a single workshop item
-        if (empty($itemIds)) {
-            $itemIds[] = $collectionId;
+        if (count($itemIds) > self::MAX_LIST_ITEMS) {
+            throw new Exception('That is more than ' . self::MAX_LIST_ITEMS . ' mods. Please split them up.');
         }
 
         // Resolve the app id for each item
@@ -281,7 +315,7 @@ class WorkshopCollectionProcessor {
         foreach ($itemIds as $itemId) {
             $appId = $details[$itemId] ?? null;
             if ($appId !== null) {
-                $commands[] = sprintf('workshop_download_item %d %d', $appId, $itemId);
+                $commands[] = sprintf('workshop_download_item %d %s', $appId, $itemId);
             } else {
                 $skipped++;
             }
@@ -298,33 +332,62 @@ class WorkshopCollectionProcessor {
         return ['commands' => $commands, 'warning' => $warning];
     }
 
+    /**
+     * Asks Steam for the contents of several collections in one request and
+     * keeps them. Ids that are no collection get an empty list.
+     */
+    private function loadCollections(array $ids) {
+        $missing = [];
+        foreach ($ids as $id) {
+            if (!isset($this->collections[$id])) {
+                $this->collections[$id] = [];
+                $missing[] = $id;
+            }
+        }
+
+        foreach (array_chunk($missing, self::DETAILS_BATCH_SIZE) as $chunk) {
+            $postData = ['collectioncount' => (string)count($chunk)];
+            foreach ($chunk as $i => $id) {
+                $postData["publishedfileids[{$i}]"] = $id;
+            }
+
+            $response = $this->postToApi(self::API_COLLECTION_DETAILS, $postData);
+            foreach ($response['response']['collectiondetails'] ?? [] as $details) {
+                if ((int)($details['result'] ?? 0) === 1 && isset($details['publishedfileid'])) {
+                    $this->collections[$details['publishedfileid']] = $details['children'] ?? [];
+                }
+            }
+        }
+    }
+
     private function collectItemIds($collectionId, array &$itemIds, array &$visited, $depth) {
         if ($depth > self::MAX_COLLECTION_DEPTH || isset($visited[$collectionId])) {
             return;
         }
         $visited[$collectionId] = true;
 
-        $response = $this->postToApi(self::API_COLLECTION_DETAILS, [
-            'collectioncount' => '1',
-            'publishedfileids[0]' => $collectionId
-        ]);
-
-        $details = $response['response']['collectiondetails'][0] ?? null;
-        if (!$details || (int)($details['result'] ?? 0) !== 1 || empty($details['children'])) {
-            return;
+        $children = [];
+        $nested = [];
+        foreach ($this->collections[$collectionId] ?? [] as $child) {
+            $childId = (string)($child['publishedfileid'] ?? '');
+            if (ctype_digit($childId)) {
+                // filetype 2 marks a nested collection
+                $isCollection = (int)($child['filetype'] ?? 0) === 2;
+                $children[] = [$childId, $isCollection];
+                if ($isCollection) {
+                    $nested[] = $childId;
+                }
+            }
+        }
+        if ($depth < self::MAX_COLLECTION_DEPTH) {
+            $this->loadCollections($nested);
         }
 
-        foreach ($details['children'] as $child) {
-            $childId = $child['publishedfileid'] ?? null;
-            if ($childId === null || !ctype_digit((string)$childId)) {
-                continue;
-            }
-
-            // filetype 2 marks a nested collection
-            if ((int)($child['filetype'] ?? 0) === 2) {
+        foreach ($children as [$childId, $isCollection]) {
+            if ($isCollection) {
                 $this->collectItemIds($childId, $itemIds, $visited, $depth + 1);
-            } elseif (!in_array($childId, $itemIds, true)) {
-                $itemIds[] = $childId;
+            } else {
+                $itemIds[$childId] = $childId;
             }
         }
     }
@@ -477,7 +540,7 @@ if (isset($_POST['modIds'])) {
     $processor = new WorkshopCollectionProcessor();
     echo json_encode($processor->processModList($modIds, $_POST['appId'] ?? ''));
 } else {
-    // Collection URL from the website form
+    // Links and ids from the website form, or one collection from the browser script
     $processor = new WorkshopCollectionProcessor();
     echo json_encode($processor->processRequest());
 }

@@ -1,19 +1,33 @@
 <?php
 define('PAGE_TITLE', 'Generate SteamCMD Commands');
-define('PAGE_DESCRIPTION', 'Paste a Steam Workshop collection URL and get ready-to-use SteamCMD download commands - nested collections supported, no login or API key required.');
+define('PAGE_DESCRIPTION', 'Paste Steam Workshop links, IDs or collections and get ready-to-use SteamCMD download commands - nested collections supported, no API key required.');
 define('PAGE_SCRIPTS', ['/js/form.js']);
 include '../includes/header.php';
 ?>
 
 <div class="command-generator" itemscope itemtype="https://schema.org/SoftwareApplication">
     <h1 itemprop="name">Generate Workshop Download Commands</h1>
-    <p class="lead">Generate SteamCMD commands for your Workshop collections</p>
+    <p class="lead">Generate SteamCMD commands for your Workshop mods and collections</p>
 
     <div class="card">
         <form id="collectionForm" class="form-group">
-            <label for="collectionURL">Enter Steam Workshop Collection URL:</label>
-            <input type="text" id="collectionURL" name="collectionURL" required 
-                   placeholder="https://steamcommunity.com/sharedfiles/filedetails/?id=...">
+            <div class="form-field">
+                <label for="collectionURL">Steam Workshop links or IDs - collections or single mods, one per line:</label>
+                <textarea id="collectionURL" name="collectionURL" required rows="4"
+                          autocomplete="off" spellcheck="false"
+                          placeholder="https://steamcommunity.com/sharedfiles/filedetails/?id=..."></textarea>
+            </div>
+            <div class="form-field">
+                <label for="steamAccount">Steam account name (optional):</label>
+                <input type="text" id="steamAccount" maxlength="64"
+                       autocomplete="off" autocapitalize="off" spellcheck="false"
+                       placeholder="Leave empty for an anonymous download"
+                       aria-describedby="steamAccountHelp steamAccountError">
+                <div id="steamAccountError" class="url-tooltip" role="alert" style="display: none"></div>
+                <p id="steamAccountHelp" class="field-help">Only needed for games that give their mods to owners only,
+                for example Arma 3 or DayZ. The name goes into your script here in your browser and is not sent to this site.
+                Never enter your password here - SteamCMD asks for it itself.</p>
+            </div>
             <div id="infoFeedback" class="feedback-info"></div>
             <div id="errorFeedback" class="feedback-error"></div>
             <button type="submit" class="btn">Generate Commands</button>
@@ -31,6 +45,8 @@ include '../includes/header.php';
                       autocomplete="off"
                       spellcheck="false"></textarea>
         </div>
+        <p id="accountNote" class="field-help" style="display: none">SteamCMD will ask for your password, and for your
+        Steam Guard code if you use it, in its own window. The script contains your account name, so think twice before sharing it.</p>
         <div class="button-group">
             <button class="btn">Download SteamCMD commands file</button>
             <button class="btn">Copy to Clipboard</button>

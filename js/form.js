@@ -9,6 +9,10 @@ class WorkshopFormHandler {
         this.errorFeedback = document.getElementById('errorFeedback');
         this.commandsDiv = document.getElementById('extractedModIdsAndCommands');
         this.commandsTextarea = document.getElementById('downloadCommands');
+        this.accountInput = document.getElementById('steamAccount');
+        this.accountError = document.getElementById('steamAccountError');
+        this.accountNote = document.getElementById('accountNote');
+        this.script = ''; // as the server sent it, with the anonymous login
 
         // Korrekter Basispfad (Seite liegt in /pages/)
         this.baseUrl = document.location.pathname.includes('/pages/') ? '..' : '.';
@@ -36,6 +40,12 @@ class WorkshopFormHandler {
             this.debounceValidation();
         });
 
+        // Also changes a script that is already there
+        this.accountInput.addEventListener('input', () => {
+            this.validateAccount();
+            this.renderCommands();
+        });
+
         this.initializeTooltip();
 
         // Download- und Copy-Buttons
@@ -53,26 +63,28 @@ class WorkshopFormHandler {
     debounceValidation() {
         clearTimeout(this.debounceTimeout);
         this.debounceTimeout = setTimeout(() => {
-            this.validateUrl(this.urlInput.value);
+            this.validateEntries(this.urlInput.value);
         }, this.debounceDelay);
     }
 
-    validateUrl(url) {
+    // Same rules as extractWorkshopId() in generate.php
+    isWorkshopEntry(entry) {
+        return /^[1-9]\d{0,19}$/.test(entry) ||
+            /^(?:https?:\/\/)?(?:www\.)?steamcommunity\.com\/(?:sharedfiles|workshop)\/filedetails\/?\?(?:[^#]*&)?id=[1-9]\d{0,19}(?:[&#].*)?$/i.test(entry);
+    }
+
+    validateEntries(text) {
         this.clearFeedback();
 
-        if (!url) {
-            this.showTooltip('Please enter a Steam Workshop Collection URL');
+        const entries = text.split(/[\s,;]+/).filter(Boolean);
+        if (entries.length === 0) {
+            this.showTooltip('Please enter a Steam Workshop link or ID');
             return false;
         }
 
-        if (!url.startsWith('https://')) {
-            url = 'https://' + url;
-            this.urlInput.value = url;
-        }
-
-        const pattern = /^https:\/\/steamcommunity\.com\/(sharedfiles|workshop)\/filedetails\/\?id=\d+$/;
-        if (!pattern.test(url)) {
-            this.showTooltip('Invalid URL format. Example: https://steamcommunity.com/sharedfiles/filedetails/?id=123456789');
+        // Single wrong entries are skipped and named by the server
+        if (!entries.some((entry) => this.isWorkshopEntry(entry))) {
+            this.showTooltip('No Workshop link or ID found. Example: https://steamcommunity.com/sharedfiles/filedetails/?id=123456789');
             return false;
         }
 
@@ -80,9 +92,45 @@ class WorkshopFormHandler {
         return true;
     }
 
+    /**
+     * The account name goes into the script here in the browser and is never
+     * sent to the server. Only a name fits this pattern (the same one as in
+     * the Workshop Manager), so nothing else can end up in a script line.
+     */
+    validateAccount() {
+        const account = this.accountInput.value.trim();
+        const valid = account === '' || /^[A-Za-z0-9_]{2,64}$/.test(account);
+        this.accountError.textContent = valid ? '' :
+            'This is not a Steam account name. Use the name you sign in to Steam with, not your e-mail address or display name.';
+        this.accountError.style.display = valid ? 'none' : 'block';
+        this.accountInput.setAttribute('aria-invalid', String(!valid));
+        return valid;
+    }
+
+    /** Shows the script from the server, signed in with the account if one is entered. */
+    renderCommands() {
+        if (!this.script) return;
+
+        const valid = this.validateAccount();
+        const account = this.accountInput.value.trim();
+        let script = valid ? this.script : '';
+        if (valid && account) {
+            // SteamCMD has to be allowed to ask for the password
+            script = script
+                .replace(/^login anonymous$/m, `login ${account}`)
+                .replace(/^@NoPromptForPassword 1$/m, '@NoPromptForPassword 0');
+        }
+        this.commandsTextarea.value = script;
+        this.accountNote.style.display = valid && account ? 'block' : 'none';
+    }
+
     async handleSubmit() {
         try {
-            if (!this.validateUrl(this.urlInput.value)) {
+            if (!this.validateEntries(this.urlInput.value)) {
+                return;
+            }
+            if (!this.validateAccount()) {
+                this.accountInput.focus();
                 return;
             }
 
@@ -121,13 +169,14 @@ class WorkshopFormHandler {
 
     handleSuccess(data) {
         if (data.downloadCommands) {
-            this.commandsTextarea.value = data.downloadCommands;
+            this.script = data.downloadCommands;
+            this.renderCommands();
             this.commandsDiv.style.display = 'block';
 
             if (data.warning) {
                 this.showInfo(data.warning);
             } else {
-                this.showInfo('Ready for next collection! 👍');
+                this.showInfo('Ready for the next one! 👍');
             }
 
             this.commandsDiv.scrollIntoView({ behavior: 'smooth' });

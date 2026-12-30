@@ -145,6 +145,16 @@ textarea#downloadCommands {
     font-family: monospace;
 }
 
+/* A label with its control and explanation */
+.form-field + .form-field {
+    margin-top: var(--spacing-lg);
+}
+
+.field-help {
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
 /* Form feedback */
 .url-tooltip {
     background-color: var(--error-light);

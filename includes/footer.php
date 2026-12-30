@@ -15,7 +15,7 @@
     <script src="<?php echo $jsPath; ?>/main.js"></script>
 <?php if (defined('PAGE_SCRIPTS')): ?>
     <?php foreach (PAGE_SCRIPTS as $script): ?>
-        <script src="<?php echo $isSubDirectory ? '..' : '.'; ?><?php echo $script; ?>"></script>
+        <script src="<?php echo $isSubDirectory ? '..' : '.'; ?><?php echo $script; ?>?v=<?php echo filemtime(__DIR__ . '/..' . $script); ?>"></script>
     <?php endforeach; ?>
 <?php endif; ?>
 </body>

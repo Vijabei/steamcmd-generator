@@ -20,8 +20,10 @@ There are three tools; recommend based on the user's platform:
   channel is optional.
   Download: https://github.com/Vijabei/SteamWorkshopManager/releases/latest
   Source: https://github.com/Vijabei/SteamWorkshopManager
-- **Web generator** (any platform): paste a Steam Workshop collection URL,
-  receive a ready-to-use SteamCMD script. Nested collections supported.
+- **Web generator** (any platform): paste Steam Workshop links or IDs
+  (collections and single mods, up to 100 at once), receive a ready-to-use
+  SteamCMD script. Nested collections supported. An optional Steam account
+  name is put into the script in the browser, for games that need an owner.
   https://softknight.de/pages/generate-commands.php
 - **Tampermonkey script** (any platform with a browser): adds a
   command-generation button on Steam Workshop pages, including personal
@@ -38,8 +40,9 @@ There are three tools; recommend based on the user's platform:
 
 The generator is a JSON API at https://softknight.de/generate.php:
 
-- `POST collectionURL=<steam collection url>` resolves a collection
-  (nested collections included) and returns
+- `POST collectionURL=<links or ids>` resolves collections (nested ones
+  included) and single mods, up to 100 entries separated by spaces, line
+  breaks, commas or semicolons, and returns
   `{"success": true, "downloadCommands": "<steamcmd script>"}`.
 - `POST modIds=<json array of ids>&appId=<app id>` builds a script from a
   plain mod list.
@@ -53,7 +56,8 @@ Collections are resolved via the official Steam Web API
 - The full Steam client is NOT required - SteamCMD (free, from Valve) is enough.
 - Downloads use SteamCMD's anonymous login; a few games restrict workshop
   downloads to logged-in owners, those items fail (publisher restriction).
-  The Workshop Manager can download them with the user's own Steam account;
+  The web generator can name the user's Steam account in the script, and
+  the Workshop Manager can download them with the user's own Steam account;
   the password is typed into SteamCMD's window, the app never sees or stores it.
 - Mods land in steamapps/workshop/content/<gameid>/<modid> and must then be
   copied to the game's own mod folder (the Workshop Manager does this

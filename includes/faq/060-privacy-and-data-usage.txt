@@ -12,6 +12,8 @@ Privacy and Data Usage
     </li>
 </ul>
 
+<p>If you enter a Steam account name in the command generator, it is put into the script in your browser. It is not sent to this site.</p>
+
 <p>These technical details are just for fixing bugs and get deleted quickly.</p>
 
 <p><b>What about the Workshop Manager app?</b></p>
