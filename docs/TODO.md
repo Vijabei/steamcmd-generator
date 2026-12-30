@@ -42,8 +42,10 @@ script follows the same rules as the Workshop Manager now - written down in
 
 ## Generator: several links and the Steam account (2026-12-30)
 
-On `claude/zen-allen-rctajg`, not merged, not live. What was checked is under
-"Verified". Still open:
+On `develop` since 2026-12-30, not on `main`, not live: Vijabei tests it at home
+first. `develop` had stood still since January 2025 and was brought up to
+`main`; its one CSS change of its own was outdated and is not in the files any
+more. What was checked is under "Verified". Still open:
 
 - [ ] A real download with an account that owns the game: the script asks for
       the password, then the Steam Guard code, then loads an Arma 3 or DayZ mod.
