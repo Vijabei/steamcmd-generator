@@ -23,7 +23,7 @@ include '../includes/header.php';
                        autocomplete="off" autocapitalize="off" spellcheck="false"
                        placeholder="Leave empty for an anonymous download"
                        aria-describedby="steamAccountHelp steamAccountError">
-                <div id="steamAccountError" class="url-tooltip" role="alert" style="display: none"></div>
+                <div id="steamAccountError" class="url-tooltip" role="alert" hidden></div>
                 <p id="steamAccountHelp" class="field-help">Only needed for games that give their mods to owners only,
                 for example Arma 3 or DayZ. The name goes into your script here in your browser and is not sent to this site.
                 Never enter your password here - SteamCMD asks for it itself.</p>
@@ -45,7 +45,7 @@ include '../includes/header.php';
                       autocomplete="off"
                       spellcheck="false"></textarea>
         </div>
-        <p id="accountNote" class="field-help" style="display: none">SteamCMD will ask for your password, and for your
+        <p id="accountNote" class="field-help" hidden>SteamCMD will ask for your password, and for your
         Steam Guard code if you use it, in its own window. The script contains your account name, so think twice before sharing it.</p>
         <div class="button-group">
             <button class="btn">Download SteamCMD commands file</button>

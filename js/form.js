@@ -102,7 +102,7 @@ class WorkshopFormHandler {
         const valid = account === '' || /^[A-Za-z0-9_]{2,64}$/.test(account);
         this.accountError.textContent = valid ? '' :
             'This is not a Steam account name. Use the name you sign in to Steam with, not your e-mail address or display name.';
-        this.accountError.style.display = valid ? 'none' : 'block';
+        this.accountError.hidden = valid;
         this.accountInput.setAttribute('aria-invalid', String(!valid));
         return valid;
     }
@@ -121,7 +121,7 @@ class WorkshopFormHandler {
                 .replace(/^@NoPromptForPassword 1$/m, '@NoPromptForPassword 0');
         }
         this.commandsTextarea.value = script;
-        this.accountNote.style.display = valid && account ? 'block' : 'none';
+        this.accountNote.hidden = !(valid && account);
     }
 
     async handleSubmit() {
