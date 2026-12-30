@@ -56,10 +56,9 @@ more. What was checked is under "Verified". Still open:
   `~/Steam/steamapps/workshop/content` (tried 2026-12-30), on Windows in
   SteamCMD's folder, where the Workshop Manager picks it up with the same line.
   The FAQ says so now. The line stays: the app writes the same one.
-- The browser script does not show `warning` for a collection, only for lists:
-  mods that were skipped go unmentioned there. Older than this change.
-- The browser script and `modIds` stay anonymous; the account is only on the
-  website's form.
+- **Browser script 1.6.1** goes out with it: on a collection it now names mods
+  that were skipped, as it did for lists, and shows errors beside the button -
+  before, a collection that failed gave no message at all.
 
 ## Ideas for the generator, not decided
 
@@ -164,6 +163,9 @@ Run locally against the live Steam API, not deployed yet.
   sent to the old and the new `generate.php`: an author list of 283 mods and a
   collection give the same script. A collection address with more than the id
   (`&searchtext=...`, as after a search on Steam) was refused before and works now.
+- Browser script 1.6.1 in Chromium on a live collection page, with the answers of
+  `generate.php` replaced: the warning is in the window, an error and an
+  unreachable site are named beside the button, a normal answer shows neither.
 - Workshop Manager, read against its `beta` of 2026-12-26 (0a12b54): it does not
   call this site. Its import reads only the `workshop_download_item` lines, so
   scripts with an account name import as before and the app uses its own
