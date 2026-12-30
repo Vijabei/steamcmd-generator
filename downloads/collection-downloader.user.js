@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Steam Workshop Downloader (Collection & Personal) Enhanced
 // @namespace    https://softknight.de/
-// @version      1.6.0
+// @version      1.6.1
 // @description  Generate SteamCMD download commands for Steam Workshop collections, your subscriptions and all mods of an author, across all pages
 // @author       SoftKnight
 // @match        https://steamcommunity.com/sharedfiles/filedetails/?id=*
@@ -304,6 +304,10 @@
                     button.textContent = 'Generate Download Commands';
                     button.onclick = () => CommandGenerator.handleCollectionRequest(window.location.href);
                     targetElement.parentNode.insertBefore(button, targetElement);
+
+                    const status = document.createElement('div');
+                    status.className = 'sk-status';
+                    targetElement.parentNode.insertBefore(status, targetElement);
                 }
             } else {
                 // Personal Page - Add multi-page collection elements
@@ -355,6 +359,7 @@ const PageProcessor = {
     // Command Generation
     const CommandGenerator = {
         async handleCollectionRequest(collectionUrl) {
+            UI.setStatus('Generating commands...', 'info');
             try {
                 const response = await new Promise((resolve, reject) => {
                     GM_xmlhttpRequest({
@@ -371,12 +376,13 @@ const PageProcessor = {
 
                 const result = JSON.parse(response.responseText);
                 if (result.success) {
-                    this.showCommandsModal(result.downloadCommands);
+                    UI.setStatus('', 'info');
+                    this.showCommandsModal(result.downloadCommands, 'from collection', result.warning);
                 } else {
                     throw new Error(result.error || 'Failed to generate commands');
                 }
             } catch (error) {
-                this.showMessage(error.message, 'error');
+                UI.setStatus(`Could not generate the commands: ${error.message || 'softknight.de did not answer'}`, 'error');
             }
         },
 
@@ -403,7 +409,7 @@ const PageProcessor = {
                     throw new Error(result.error || 'Failed to generate commands');
                 }
             } catch (error) {
-                UI.setStatus(`Could not generate the commands: ${error.message}`, 'error');
+                UI.setStatus(`Could not generate the commands: ${error.message || 'softknight.de did not answer'}`, 'error');
             }
         },
 
